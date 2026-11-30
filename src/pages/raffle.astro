@@ -147,7 +147,7 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
           rule,
           'One point is enough to be in. More points means a bigger slice, but anyone can win.',
           'Nobody can win twice in the same month, so once a name comes up it leaves the wheel.',
-          'Prizes are drawn in the order listed, with the biggest one last.',
+          'Prizes are drawn in the order listed, starting with the biggest one.',
         ].filter(Boolean).forEach((t) => $('howList').appendChild(li(t)));
 
         renderPrizes();
@@ -186,7 +186,7 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
         $('prizes').innerHTML = '';
         cfg.prizes.forEach((p, i) => {
           const el = document.createElement('div');
-          el.className = 'prize' + (i === cfg.prizes.length - 1 ? ' top' : '');
+          el.className = 'prize' + (i === 0 ? ' top' : '');
           el.innerHTML = '<div class="num"></div><div><h3></h3><p></p></div>';
           el.querySelector('.num').textContent = i + 1;
           el.querySelector('h3').textContent = p.name;
