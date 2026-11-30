@@ -90,5 +90,18 @@
       "points": 1
     }
   ],
-  "winners": []
+  "winners": [
+    {
+      "prize": "30-minute private class",
+      "name": "Carmen S."
+    },
+    {
+      "prize": "Pronunciation assessment",
+      "name": "Ricardo G."
+    },
+    {
+      "prize": "Voice-note feedback",
+      "name": "Vanesa C."
+    }
+  ]
 }
