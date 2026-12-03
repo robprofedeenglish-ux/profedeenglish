@@ -53,7 +53,7 @@ const collection = {
   description="Guías y chuletas en PDF para aprender inglés: gramática, vocabulario, pronunciación, series y películas por niveles. Gratis y sin dejar tu correo."
   schema={[collection, breadcrumbs(crumbs)]}
 >
-  <section class="section">
+  <section class="section recursos-top">
     <div class="wrap">
       <Breadcrumbs items={crumbs} />
       <h1>Recursos gratis</h1>
@@ -69,7 +69,7 @@ const collection = {
             <div class="feat__head">
               <p class="feat__tag">La guía de Instagram</p>
               <h2 id="feat-title">{featured.title}</h2>
-              <p class="res__meta">PDF · {featured.pages} páginas · Gratis</p>
+              <p class="feat__meta">PDF · {featured.pages} páginas · Gratis</p>
             </div>
             <a class="btn btn--primary feat__btn" href={featured.file} type="application/pdf">
               Descargar la guía<span class="sr-only"> {featured.title}</span>
@@ -79,7 +79,7 @@ const collection = {
         )
       }
       <a class="reto-card" href="/reto">
-        <span class="badge">Reto gratis · 5 días</span>
+        <span class="reto-card__tag">Reto gratis · 5 días</span>
         <span class="reto-card__title">Deja de bloquearte en inglés en 5 días</span>
         <span class="reto-card__desc">Unos 10 minutos al día para descubrir qué te bloquea y qué hacer cuando te quedas en blanco, con el freeze tracker y la escalera para hablar.</span>
         <span class="reto-card__go">Empezar el reto</span>
@@ -97,16 +97,15 @@ const collection = {
         groups.map((g) => (
           <section class="group" id={g.id} aria-labelledby={`h-${g.id}`}>
             <h2 id={`h-${g.id}`}>{g.label}</h2>
-            <ul class="list" role="list">
+            <ul class:list={['list', { 'list--single': g.items.length === 1 }]} role="list">
               {g.items.map((r) => (
                 <li class="card res" id={r.slug}>
-                  <span class="badge">{r.level}</span>
-                  <h3>{r.title}</h3>
-                  <p>{r.description}</p>
                   <p class="res__meta">
-                    PDF · {r.pages} {r.pages === 1 ? 'página' : 'páginas'} · {r.sizeKb} KB
+                    <strong>{r.level}</strong> · PDF · {r.pages} {r.pages === 1 ? 'página' : 'páginas'}
                   </p>
-                  <a class="btn btn--ghost btn--small" href={r.file} type="application/pdf">
+                  <h3>{r.title}</h3>
+                  <p class="res__desc">{r.description}</p>
+                  <a class="btn btn--ghost btn--small res__btn" href={r.file} type="application/pdf">
                     Descargar<span class="sr-only"> {r.title}</span>
                   </a>
                 </li>
@@ -132,6 +131,12 @@ const collection = {
 </Base>
 
 <style>
+  /* Less empty space above the breadcrumbs, so the Instagram guide shows sooner on mobile */
+  .recursos-top {
+    padding-top: clamp(2rem, 4vw, 2.5rem);
+  }
+
+  /* The Instagram guide: the only place on the page that uses the sunshine yellow */
   .feat {
     display: grid;
     grid-template-columns: 6.5rem 1fr;
@@ -162,24 +167,23 @@ const collection = {
   }
   .feat__tag {
     display: inline-block;
-    margin: 0 0 0.4rem;
+    margin: 0 0 0.5rem;
     font-weight: 700;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
+    font-size: 0.875rem;
+    line-height: 1.2;
     background: var(--sun);
     border: var(--outline);
     border-radius: 999px;
-    padding: 0.15rem 0.7rem;
+    padding: 0.25rem 0.75rem;
   }
   .feat h2 {
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.25rem;
     font-size: 1.7rem;
     line-height: 1.1;
   }
-  .feat__head .res__meta {
+  .feat__meta {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     color: var(--navy-soft);
   }
   .feat__btn {
@@ -190,7 +194,7 @@ const collection = {
   .feat__desc {
     grid-area: desc;
     margin: 0;
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
   @media (min-width: 46rem) {
     .feat {
@@ -199,7 +203,7 @@ const collection = {
       grid-template-rows: auto auto auto;
       align-items: start;
       column-gap: 2rem;
-      row-gap: 0.8rem;
+      row-gap: 0.75rem;
       padding: 1.75rem;
     }
     .feat h2 {
@@ -209,62 +213,115 @@ const collection = {
       justify-self: start;
     }
   }
+
+  /* Category links: one row you swipe on mobile, wrapping on wider screens */
   .jump {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin: 1.5rem 0 1rem;
+    gap: 0.5rem;
+    margin: 1.5rem calc(-1 * var(--gutter)) 1rem;
+    padding: 0 var(--gutter) 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-padding-inline: var(--gutter);
+  }
+  .jump::-webkit-scrollbar {
+    display: none;
   }
   .jump a {
+    flex: none;
+    white-space: nowrap;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
     color: var(--navy);
     text-decoration: none;
     border: var(--outline);
     border-radius: 999px;
-    padding: 0.35rem 0.9rem;
+    padding: 0.5rem 1rem;
     background: var(--white);
+    transition: background-color 0.15s ease;
   }
   .jump a:hover {
     background: var(--sun);
   }
+  @media (min-width: 46rem) {
+    .jump {
+      flex-wrap: wrap;
+      overflow: visible;
+      margin-inline: 0;
+      padding: 0;
+    }
+  }
+
   .group {
     margin-top: 3rem;
     scroll-margin-top: 1rem;
   }
+  /* auto-fit: a section with only two guides stretches across the row instead of leaving a gap */
   .list {
     list-style: none;
     margin: 0;
     padding: 0;
     display: grid;
     gap: 1.25rem;
-    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
   }
   .res {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     background: var(--white);
-  }
-  .res {
     scroll-margin-top: 1.5rem;
   }
   .res:target {
     outline: 4px solid var(--sun);
     outline-offset: 4px;
   }
-  .res h3 {
-    margin-top: 0.8rem;
-    color: var(--navy);
-  }
-  .res p {
-    font-size: 0.98rem;
-  }
   .res__meta {
-    margin-top: auto;
-    font-size: 0.85rem !important;
+    margin: 0 0 0.5rem;
+    font-size: 0.875rem;
     color: var(--navy-soft);
   }
+  .res__meta strong {
+    color: var(--navy);
+  }
+  .res h3 {
+    margin: 0 0 0.5rem;
+    color: var(--navy);
+  }
+  .res__desc {
+    margin: 0 0 1.25rem;
+    font-size: 1rem;
+    max-width: 60ch;
+  }
+  .res__btn {
+    margin-top: auto;
+  }
+  /* A section with one guide: a wide card with the button on the right */
+  @media (min-width: 46rem) {
+    .list--single .res {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: 'meta btn' 'title btn' 'desc btn';
+      column-gap: 2rem;
+      align-items: center;
+    }
+    .list--single .res__meta {
+      grid-area: meta;
+    }
+    .list--single h3 {
+      grid-area: title;
+    }
+    .list--single .res__desc {
+      grid-area: desc;
+      margin-bottom: 0;
+    }
+    .list--single .res__btn {
+      grid-area: btn;
+      margin: 0;
+    }
+  }
+
   .end h2 {
     color: var(--sun);
   }
@@ -277,7 +334,7 @@ const collection = {
 
   .reto-card {
     display: grid;
-    gap: 0.4rem;
+    gap: 0.5rem;
     justify-items: start;
     margin: 0 0 2rem;
     padding: 1.25rem;
@@ -286,9 +343,15 @@ const collection = {
     border-radius: 18px;
     color: var(--navy);
     text-decoration: none;
+    transition: background-color 0.15s ease;
   }
   .reto-card:hover {
     background: var(--cream);
+  }
+  .reto-card__tag {
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--navy-soft);
   }
   .reto-card__title {
     font-weight: 700;
@@ -297,7 +360,7 @@ const collection = {
     color: var(--sea);
   }
   .reto-card__desc {
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
   .reto-card__go {
     font-weight: 700;
