@@ -72,9 +72,9 @@ const crumbs = [
     gap: 1.25rem;
   }
   .list li {
-    padding: 1.4rem 1.5rem;
-    border: var(--outline);
-    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--white);
+    border-radius: var(--radius-lg);
   }
   .list__cat {
     display: inline-block;
@@ -84,7 +84,6 @@ const crumbs = [
     font-size: 0.8rem;
     padding: 0.2rem 0.65rem;
     border-radius: 999px;
-    border: var(--outline);
     margin-bottom: 0.6rem;
   }
   .list a {

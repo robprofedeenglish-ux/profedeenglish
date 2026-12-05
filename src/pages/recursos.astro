@@ -146,9 +146,7 @@ const collection = {
     margin: 1rem 0 2.5rem;
     padding: 1rem;
     background: var(--white);
-    border: var(--outline-thick);
-    border-radius: 18px;
-    outline: 5px solid var(--sun);
+    border-radius: var(--radius-lg);
     scroll-margin-top: 1rem;
   }
   .feat__cover {
@@ -337,34 +335,33 @@ const collection = {
     gap: 0.5rem;
     justify-items: start;
     margin: 0 0 2rem;
-    padding: 1.25rem;
-    background: var(--white);
-    border: var(--outline-thick);
-    border-radius: 18px;
-    color: var(--navy);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--navy);
+    border-radius: var(--radius-lg);
+    color: var(--cream);
     text-decoration: none;
     transition: background-color 0.15s ease;
   }
   .reto-card:hover {
-    background: var(--cream);
+    background: #2b3b51;
   }
   .reto-card__tag {
     font-weight: 700;
     font-size: 0.875rem;
-    color: var(--navy-soft);
+    color: var(--sun);
   }
   .reto-card__title {
     font-weight: 700;
     font-size: 1.35rem;
     line-height: 1.25;
-    color: var(--sea);
+    color: var(--white);
   }
   .reto-card__desc {
     font-size: 1rem;
   }
   .reto-card__go {
     font-weight: 700;
-    color: var(--sea);
+    color: var(--sun);
     text-decoration: underline;
     text-decoration-thickness: 2px;
   }

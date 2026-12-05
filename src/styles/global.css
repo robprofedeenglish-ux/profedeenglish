@@ -27,8 +27,10 @@
   --radius-lg: 24px;
   /* Soft divider: navy at low strength on cream, for lines that should be felt, not seen */
   --line: #ddd3c2;
-  --outline: 2px solid var(--navy);
-  --outline-thick: 3px solid var(--navy);
+  --line-strong: #cbbfa9;
+  /* Since Dec 2026 outlines are soft hairlines, not navy: shapes come from colour fields and space */
+  --outline: 1px solid var(--line-strong);
+  --outline-thick: 1px solid var(--line-strong);
 }
 
 *,

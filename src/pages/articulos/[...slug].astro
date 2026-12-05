@@ -221,16 +221,16 @@ const articleSchema = {
 
   .disclosure {
     font-size: 0.93rem;
-    border: 2px dashed var(--navy);
+    border: 1px solid var(--line-strong);
     padding: 0.9rem 1.1rem;
     border-radius: var(--radius);
   }
 
   .short-answer {
     position: relative;
-    border: var(--outline-thick);
-    border-radius: var(--radius);
-    padding: 1.6rem 1.3rem 1.2rem;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 1.8rem 1.5rem 1.4rem;
     margin: 1.4rem 0 1.75rem;
   }
   .short-answer__label {
@@ -245,7 +245,6 @@ const articleSchema = {
     font-size: 0.9rem;
     line-height: 1.2;
     padding: 0.3rem 0.8rem;
-    border: var(--outline);
     border-radius: 999px;
   }
   .short-answer p:last-child {
@@ -259,8 +258,8 @@ const articleSchema = {
   .ask-top {
     font-size: 0.97rem;
     padding: 0.9rem 0;
-    border-top: var(--outline);
-    border-bottom: var(--outline);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
     margin-bottom: 2rem;
   }
   .ask-top a {
@@ -270,8 +269,8 @@ const articleSchema = {
   .toc {
     margin: 0 0 2rem;
     padding: 1rem 1.25rem;
-    border: var(--outline);
-    border-radius: var(--radius);
+    background: var(--white);
+    border-radius: var(--radius-lg);
   }
   .toc summary {
     cursor: pointer;
@@ -309,9 +308,7 @@ const articleSchema = {
     margin: 1.5rem 0;
     padding: 1rem 1.25rem;
     background: var(--white);
-    border: var(--outline);
-    border-left: 8px solid var(--sun);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
     white-space: pre-wrap;
     overflow-wrap: anywhere;
   }
@@ -325,10 +322,8 @@ const articleSchema = {
   .prose :global(blockquote) {
     margin: 1.5rem 0;
     padding: 1rem 1.25rem 1rem 1.5rem;
-    background: var(--cream);
-    border: var(--outline);
-    border-left: 8px solid var(--sea-light);
-    border-radius: var(--radius);
+    background: var(--white);
+    border-radius: var(--radius-lg);
   }
   .prose :global(blockquote p:last-child) {
     margin: 0;
@@ -354,7 +349,7 @@ const articleSchema = {
   .prose :global(td) {
     text-align: left;
     padding: 0.6rem 0.75rem;
-    border-bottom: 1px solid var(--navy);
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
   .prose :global(tr:last-child td) {
@@ -371,8 +366,7 @@ const articleSchema = {
     padding: 1.6rem 1.5rem;
     background: var(--sea);
     color: var(--white);
-    border: var(--outline-thick);
-    border-radius: var(--radius);
+    border-radius: var(--radius-lg);
   }
   .prose :global(.cta-mid__title) {
     font-weight: 700;
@@ -399,9 +393,9 @@ const articleSchema = {
 
   .exercise {
     margin: 2.5rem 0;
-    padding: 1.5rem;
-    border: 3px dashed var(--navy);
-    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: var(--white);
+    border-radius: var(--radius-lg);
   }
   .exercise h2 {
     font-size: clamp(1.6rem, 4.4vw, 2rem);
@@ -447,9 +441,9 @@ const articleSchema = {
     display: flex;
     gap: 1.25rem;
     align-items: flex-start;
-    padding: 1.5rem;
-    border: var(--outline);
-    border-radius: var(--radius);
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    background: var(--white);
+    border-radius: var(--radius-lg);
   }
   :global(.author__photo) {
     width: 5rem;

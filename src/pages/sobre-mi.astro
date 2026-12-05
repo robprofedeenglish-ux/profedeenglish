@@ -45,11 +45,12 @@ const profile = {
         <p>
           Tengo el certificado TEFL, pero lo que más me ha enseñado son casi diez años dando clase, sobre todo a adultos de España y Latinoamérica, y he preparado a muchos alumnos para exámenes como
           los de Cambridge, Aptis y la EOI. Escribo mis propios materiales y cursos, desde nivel cero hasta C1, y en mis vídeos de Instagram, TikTok
-          y YouTube enseño el inglés que de verdad vas a necesitar.
+          y YouTube enseño el inglés que de verdad vas a necesitar. Y si te suena mi cara de la tele, es porque estuve en TEN enseñándole inglés a
+          María Patiño.
         </p>
         <p>
           Todo lo que he aprendido en este tiempo lo he ordenado en el método ATLAS, que es la base de mi comunidad: primero vemos qué te bloquea,
-          luego te doy un plan con tareas cortas y, sobre todo, te pongo a hablar cada semana con gente real.
+          luego te preparo un plan hecho para ti y, sobre todo, te pongo a hablar cada semana con gente real, hasta que la confianza llega sola.
         </p>
 
         <h2>Por qué escribo esta web</h2>
@@ -61,7 +62,7 @@ const profile = {
         <p class="microcopy">Desde {PRICES.standardMonth} $ al mes más impuestos, y cancelas desde Skool cuando quieras.</p>
       </div>
       <div class="about-page__photos">
-        <Photo src="/fotos/rob-clase.jpg" alt="Rob dando clase de inglés en el aula" />
+        <Photo src="/fotos/rob-sol.jpg" alt="Rob sonriendo delante de un sol amarillo y el mar" class="about-page__sq" />
         <Photo src="/fotos/rob-madrid.jpg" alt="Rob en una cafetería con vistas a la Puerta del Sol, en Madrid" />
       </div>
     </div>
@@ -85,6 +86,9 @@ const profile = {
   .about-page .btn {
     margin-top: 1rem;
   }
+  :global(.about-page__sq) {
+    aspect-ratio: 1 / 1;
+  }
   .about-page__photos {
     display: grid;
     gap: 1.25rem;
@@ -98,6 +102,9 @@ const profile = {
     .about-page__photos {
       position: static;
       grid-template-columns: 1fr 1fr;
+    }
+    .about-page__photos :global(.photo) {
+      aspect-ratio: 1 / 1;
     }
   }
 </style>
