@@ -3,6 +3,8 @@ title: "Profesor nativo o no nativo de inglés: cuál elegir"
 description: "¿Profesor nativo o no nativo de inglés? Soy nativo y te cuento lo que de verdad importa al elegir: la cualificación, tu objetivo y cómo te llevas con él."
 shortAnswer: "No necesitas un profesor nativo para aprender inglés: lo que más importa es que esté cualificado, que tenga experiencia enseñando y que te lleves bien con él. Solo me inclino por un nativo cuando tu objetivo es sonar lo más natural y nativo posible, y también puede ayudarte si te interesa la cultura y la jerga de un país concreto, aunque un no nativo que haya vivido mucho tiempo allí puede darte lo mismo."
 published: 2026-11-11
+cover: /articulos/portadas/profesor-nativo-o-no-nativo-ingles.png
+coverAlt: "Ilustración: dos bocadillos que dicen Hello y Hola"
 category: apps-y-clases
 intent: compra
 faq:

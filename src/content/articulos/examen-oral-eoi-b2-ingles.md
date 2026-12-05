@@ -3,6 +3,8 @@ title: "Examen oral EOI B2 de inglés: cómo es la prueba y cómo prepararla"
 description: "Examen oral EOI B2 de inglés: cómo son el monólogo, el diálogo y la mediación oral, cómo prepararlos y qué cambia de una comunidad autónoma a otra."
 shortAnswer: "El examen oral de la EOI B2 tiene un monólogo de unos 3 minutos, un diálogo con otro candidato de unos 4 o 5 minutos y, en casi todas las comunidades, una mediación oral de unos 2 minutos en la que explicas en inglés un texto que normalmente está en español. Se prepara hablando mucho sobre los temas típicos, con una estructura clara para el monólogo y practicando la mediación con textos reales, y los tiempos exactos los marca la guía de tu comunidad autónoma."
 published: 2026-11-12
+cover: /articulos/portadas/examen-oral-eoi-b2-ingles.png
+coverAlt: "Ilustración: un micrófono y un reloj de arena"
 category: examenes
 intent: examen
 exercise: "Elige de la lista de 50 temas en PDF uno que no domines, por ejemplo el turismo en tu ciudad o el móvil en los colegios, y date 3 minutos para apuntar solo palabras clave y un esquema de introducción, dos ideas y cierre. Después grábate con el cronómetro del móvil haciendo el monólogo durante 3 minutos, escúchalo y apunta qué conectores usaste y en qué momento te quedaste callado, y cuando termines haz una mediación con la IA siguiendo los dos prompts de este artículo."

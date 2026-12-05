@@ -21,6 +21,7 @@ The site must not set cookies or use browser storage (localStorage, sessionStora
 - Motifs sparingly: waves (hero bottom, footer), sun (hero photo), stripes (hero edge only). Max two or three per screen.
 - Styles for a class passed into a child component (e.g. `<Photo class="x">`) must use `:global(.x)` in the parent, because Astro scopes styles per component.
 - The previous design is on the branch `old-brand-vintage-penguin`.
+- Every article has a cover (Dec 2026): a flat vector illustration, 1200 x 630, cream background, one simple object on a sun or light-sea circle, the two waves along the bottom, brand colours only, no photos, no people, no logos. Save it as `public/articulos/portadas/<slug>.png` and set `cover` and `coverAlt` in the frontmatter; it shows in the list, at the top of the article and as the share image.
 
 ## Community offer (from 9 Nov 2026; this OVERRIDES the older facts in the profedeenglish-articles skill)
 

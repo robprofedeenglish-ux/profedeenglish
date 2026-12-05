@@ -14,6 +14,10 @@ const articulos = defineCollection({
     shortAnswer: z.string(),
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
+    // Portada: ilustración plana 1200 x 630 en los colores de la marca, en public/articulos/portadas/<slug>.png.
+    // Sale en la lista de artículos, arriba del artículo y como imagen al compartir.
+    cover: z.string().optional(),
+    coverAlt: z.string().optional(),
     // bloqueo | examenes | apps-y-clases | pronunciacion
     category: z.enum(['bloqueo', 'examenes', 'apps-y-clases', 'pronunciacion']),
     // info = artículo de ayuda, compra = alguien comparando opciones, examen = EOI/Aptis

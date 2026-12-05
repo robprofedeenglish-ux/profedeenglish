@@ -37,12 +37,25 @@ const crumbs = [
           </p>
         ) : (
           <ul class="list">
-            {articles.map((a) => (
-              <li>
-                <span class="list__cat">{CATEGORIES[a.data.category]}</span>
-                <a href={`/articulos/${a.id}`}>{a.data.title}</a>
-                <p>{a.data.description}</p>
-                <time datetime={a.data.published.toISOString()}>{fmtDate(a.data.published)}</time>
+            {articles.map((a, i) => (
+              <li class:list={[{ 'has-cover': a.data.cover }]}>
+                {a.data.cover && (
+                  <img
+                    class="list__cover"
+                    src={a.data.cover}
+                    alt=""
+                    width="1200"
+                    height="630"
+                    loading={i < 2 ? 'eager' : 'lazy'}
+                    decoding="async"
+                  />
+                )}
+                <div>
+                  <span class="list__cat">{CATEGORIES[a.data.category]}</span>
+                  <a href={`/articulos/${a.id}`}>{a.data.title}</a>
+                  <p>{a.data.description}</p>
+                  <time datetime={a.data.published.toISOString()}>{fmtDate(a.data.published)}</time>
+                </div>
               </li>
             ))}
           </ul>
@@ -67,14 +80,40 @@ const crumbs = [
     list-style: none;
     margin: 0;
     padding: 0;
-    max-width: var(--measure);
+    max-width: 62rem;
     display: grid;
     gap: 1.25rem;
   }
+  /* Each article: cover on the left, words on the right; on phones the cover sits on top */
   .list li {
+    position: relative;
     padding: clamp(1.25rem, 3vw, 1.75rem);
     background: var(--white);
     border-radius: var(--radius-lg);
+  }
+  .list li.has-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 17rem) 1fr;
+    gap: 1.75rem;
+    align-items: center;
+  }
+  .list__cover {
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+  }
+  /* The whole card is clickable through the title link */
+  .list li a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-lg);
+  }
+  @media (max-width: 40rem) {
+    .list li.has-cover {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
   }
   .list__cat {
     display: inline-block;

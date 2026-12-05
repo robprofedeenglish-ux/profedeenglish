@@ -3,6 +3,8 @@ title: "¿Duolingo sirve para aprender inglés en 2027? Lo que hace bien y lo qu
 description: "¿Duolingo sirve para aprender inglés? Lo probé y te cuento qué hace bien, dónde se queda corto y cómo combinarlo para acabar hablando de verdad."
 shortAnswer: "Duolingo sirve para aprender vocabulario y gramática básica, y además es gratis, pero con la app sola no vas a llegar a hablar inglés con soltura. Úsalo como complemento de clases o de práctica real hablando, no como sustituto."
 published: 2026-11-10
+cover: /articulos/portadas/duolingo-sirve-para-aprender-ingles.png
+coverAlt: "Ilustración: un calendario con una racha de días y una llama"
 category: apps-y-clases
 intent: compra
 youtubeId: "ZeCXzoVRdR8"

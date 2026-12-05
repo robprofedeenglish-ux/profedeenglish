@@ -3,6 +3,8 @@ title: "Entiendo inglés pero no lo hablo: por qué te pasa y qué hacer"
 description: "Si entiendes inglés pero no lo hablas, no te falta nivel. Te cuento por qué pasa, lo que veo en mis alumnos tras casi 10 años y cómo empezar a hablar."
 shortAnswer: "Entiendes más de lo que hablas porque recibes mucho más inglés del que produces: escuchas y lees a diario, pero hablas y escribes muy poco. Es como conocer la teoría de conducir sin haberte puesto nunca al volante, y se arregla hablando de verdad unas horas a la semana, en situaciones que no controlas y aceptando que no vas a hablar perfecto."
 published: 2026-11-11
+cover: /articulos/portadas/entiendo-ingles-pero-no-lo-hablo.png
+coverAlt: "Ilustración: un bocadillo lleno de texto junto a otro que solo tiene puntos suspensivos"
 category: bloqueo
 intent: info
 exercise: "Elige una situación que no te pase todos los días, por ejemplo explicar tu trabajo a alguien que no lo conoce, reclamar un pedido que no ha llegado o contar una anécdota de hace años, y grábate con el teléfono hablando de ella durante tres minutos sin parar, aunque te equivoques, y guarda el audio con la fecha para compararlo dentro de un mes. Intenta usar al menos una frase para ganar tiempo cuando te atasques y, al escucharte, apunta dos palabras o frases que te faltaron para buscarlas después."

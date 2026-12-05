@@ -3,6 +3,8 @@ title: "Practicar inglés con IA: qué hacer, qué evitar y prompts para copiar"
 description: "Cómo practicar inglés con IA sin quedarte solo en ella: lo que haría en speaking, writing y reading, lo que evitaría y prompts listos para copiar."
 shortAnswer: "La IA sirve muy bien para practicar inglés si le pides las cosas con cabeza: un role play para el speaking, correcciones solo de gramática en tus textos y ejercicios de lectura, gramática, vocabulario y listening a tu nivel. Lo que no hace es sustituir a un profesor ni a las personas nativas, porque suena a IA, a veces te sugiere frases poco naturales y puede equivocarse con total seguridad."
 published: 2026-11-24
+cover: /articulos/portadas/practicar-ingles-con-ia.png
+coverAlt: "Ilustración: un móvil con un chat en el que se corrige una palabra"
 category: apps-y-clases
 intent: info
 exercise: "Esta semana escribe tú mismo un mensaje real que tengas que mandar en inglés, pásaselo a la IA con el prompt de corrección de este artículo y apunta lo que te marque. Después elige una corrección que te suene rara y consúltala con un profesor o con alguien nativo antes de darla por buena."
