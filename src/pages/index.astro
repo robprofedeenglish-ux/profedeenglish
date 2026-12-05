@@ -63,10 +63,15 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
 
   <section class="section section--navy" id="tus-90-dias">
     <div class="wrap">
-      <h2 class="reveal">Tus próximos 90 días</h2>
-      <p class="journey__intro reveal">
-        Lo entiendes casi todo pero luego no te sale nada, y casi nunca es por la gramática, sino porque te ha faltado práctica real.
-      </p>
+      <div class="journey__top">
+        <div>
+          <h2 class="reveal">Tus próximos 90 días</h2>
+          <p class="journey__intro reveal">
+            Lo entiendes casi todo pero luego no te sale nada, y casi nunca es por la gramática, sino porque te ha faltado práctica real.
+          </p>
+        </div>
+        <Photo src="/fotos/rob-sol.jpg" alt="Rob sonriendo delante de un sol amarillo y el mar" class="journey__photo reveal reveal-2" />
+      </div>
       <ol class="journey">
         {
           journey.map(([day, title, text], i) => (
@@ -213,10 +218,21 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
     color: var(--sun);
     margin-bottom: 0.4em;
   }
+  .journey__top {
+    display: grid;
+    grid-template-columns: 1fr 17rem;
+    gap: 2rem 4rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
   .journey__intro {
     max-width: 46ch;
     font-size: 1.15em;
-    margin-bottom: 3rem;
+    margin: 0;
+  }
+  :global(.journey__photo) {
+    width: 100%;
+    aspect-ratio: 1 / 1;
   }
   .journey {
     list-style: none;
@@ -402,6 +418,10 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
     .journey {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .journey__top {
+      grid-template-columns: 1fr 13rem;
+      gap: 1.5rem 2rem;
+    }
   }
   @media (max-width: 36rem) {
     .journey {
@@ -410,6 +430,12 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
     }
     .reto-strip__inner {
       grid-template-columns: 1fr;
+    }
+    .journey__top {
+      grid-template-columns: 1fr;
+    }
+    :global(.journey__photo) {
+      max-width: 14rem;
     }
     :global(.reto-strip__photo) {
       max-width: 13rem;
