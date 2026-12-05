@@ -1,315 +1,161 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import Waves from '../components/Waves.astro';
 import ReviewCard from '../components/ReviewCard.astro';
 import { reviews, REVIEWS_RATING } from '../data/opiniones';
-import { getCollection } from 'astro:content';
 import { PRICES, SITE, skoolLink } from '../config';
 import { organization, website } from '../lib/schema';
 
-const articles = (await getCollection('articulos', ({ data }) => !data.draft))
-  .sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf())
-  .slice(0, 3);
+// Homepage (Dec 2026, "Opción B"): five short screens instead of twelve. The FAQ lives at
+// /preguntas-frecuentes, the about text at /sobre-mi and all reviews at /opiniones.
 
-const featured = reviews.filter((r) => r.featured);
-
-const freezes = [
-  'Lo entiendo casi todo, pero luego no me sale nada.',
-  'Tengo la frase en español y la voy traduciendo mientras hablo.',
-  'En cuanto alguien me habla rápido, me quedo en blanco.',
-  'Llevo años estudiando y cuando tengo que hablar sigo igual.',
-];
-
-const atlas = [
-  ['A', 'Análisis', 'Al empezar vemos qué te bloquea a ti en concreto, ya sea el vocabulario, la velocidad, los nervios o la costumbre de traducir.'],
-  ['T', 'Trayectoria', 'Con eso tienes un plan de tareas cortas, de 15 minutos o menos al día, para avanzar sin tener que dejar tu vida.'],
-  ['L', 'Lenguaje real', 'Practicas el inglés que se usa de verdad, con frases que te sirven en reuniones, viajes y conversaciones del día a día.'],
-  ['A', 'Adaptación', 'Vamos revisando cómo vas y ajustamos el plan según lo que te siga costando.'],
-  ['S', 'Speaking', 'Y sobre todo hablas, en clases en directo, con tu compañero de práctica y en intercambios con nativos.'],
-];
+// The two strongest reviews, shown in full and unedited
+const homeReviews = ['Marge L.', 'Sara María C.']
+  .map((name) => reviews.find((r) => r.name === name))
+  .filter((r) => r !== undefined);
 
 const journey = [
-  ['Día 1', 'Guardamos tu antes', 'Descubrir qué te bloquea, para que el día 90 veas hasta dónde has llegado.'],
-  ['Día 30', 'Entiendes a la primera', 'Ya sabes qué te frenaba, y tu oído se ha hecho al inglés real, así que entiendes aunque te hablen rápido.'],
-  ['Día 60', 'Te sueltas a hablar', 'Sin darte cuenta, ya llevas horas hablando con nativos y en clases en directo, y la confianza llega sola.'],
-  ['Día 90', 'Hablas sin pensarlo', 'Tu pronunciación se pule y ninguna conversación te pilla por sorpresa. Escuchas tu antes y no te reconoces.'],
+  ['Día 1', 'Guardamos tu antes', 'Vemos qué te bloquea, para que el día 90 veas hasta dónde has llegado.'],
+  ['Día 30', 'Entiendes a la primera', 'Tu oído se ha hecho al inglés real, así que entiendes aunque te hablen rápido.'],
+  ['Día 60', 'Te sueltas a hablar', 'Sin darte cuenta ya llevas horas hablando con nativos, y la confianza llega sola.'],
+  ['Día 90', 'Hablas sin pensarlo', 'Escuchas tu antes y no te reconoces.'],
 ];
-
-const faq = [
-  {
-    q: '¿Qué diferencia hay entre Standard y Premium?',
-    a: 'Con Standard tienes intercambios con nativos, 5 clases en directo a la semana, el reto de 90 días y todo el material. Premium incluye todo eso y además coaching 1 a 1 conmigo durante un año, con un plan hecho para tu meta, ya sea el trabajo, una entrevista, un viaje o un examen.',
-  },
-  {
-    q: '¿Cómo cancelo?',
-    a: 'Desde los ajustes de tu cuenta en Skool, en un par de clics, sin tener que escribirme ni dar explicaciones.',
-  },
-  {
-    q: '¿Qué nivel necesito?',
-    a: 'Hay cursos desde cero hasta C1, así que puedes entrar con cualquier nivel, aunque las clases de conversación se aprovechan más a partir de un nivel intermedio bajo, más o menos un A2 alto o un B1.',
-  },
-  {
-    q: '¿Enseñas inglés británico o americano?',
-    a: 'Soy británico y es el acento que vas a oír en mis clases, pero lo que buscamos es que entiendas y te entiendan igual en Londres que en Nueva York.',
-  },
-  {
-    q: '¿Y si me da mucha vergüenza hablar?',
-    a: 'Es lo más normal del mundo y es justo para lo que está pensada la comunidad. En las clases en directo puedes empezar solo escuchando, y das el salto a hablar cuando te sientas preparado, rodeado de gente que está en tu misma situación.',
-  },
-  {
-    q: '¿La comunidad está en inglés o en español?',
-    a: 'Dentro todo está en inglés, para que te acostumbres desde el primer día, y si te pierdes con algo me lo puedes preguntar.',
-  },
-];
-
-const faqSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-};
-
-const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-4'];
 ---
 
 <Base
   title={SITE.name}
-  description="Rob, profesor británico de inglés para hispanohablantes. Si entiendes inglés pero te bloqueas al hablar, aquí aprendes a soltarte con práctica real cada semana."
-  schema={[organization, website, faqSchema]}
+  description="Rob, profesor británico de inglés para hispanohablantes. Si entiendes inglés pero te bloqueas al hablar, en 90 días te sueltas con clases en directo e intercambios con nativos."
+  schema={[organization, website]}
+  footerAbove="var(--sun)"
 >
   <section class="hero">
     <span class="hero__stripes" aria-hidden="true"></span>
     <div class="wrap hero__grid">
-      <div class="hero__text">
-        <h1>
-          Entiendes inglés, pero cuando te toca hablar te quedas en <span class="blank"><span class="sr-only">blanco</span></span>
-        </h1>
+      <div class="hero__text hero-in">
+        <h1>Que el mejor inglés de la sala sea el tuyo</h1>
         <p class="lede">
-          Soy Rob, profesor británico, y llevo casi diez años enseñando a hispanohablantes. En 90 días pasas de quedarte en blanco a hablar con
-          soltura, con clases en directo, intercambios con nativos y un plan que se adapta a ti.
+          Si entiendes inglés pero te quedas en blanco al hablar, en 90 días te sueltas, con clases en directo e intercambios con nativos.
         </p>
         <div class="hero__actions">
           <a class="btn btn--primary" href={skoolLink('home', 'hero')}>Empieza tus 90 días</a>
-          <a class="hero__secondary" href="#tus-90-dias">Mira cómo son tus 90 días</a>
+          <a class="hero__secondary" href="/reto">o haz antes el reto gratis</a>
         </div>
-        <p class="microcopy">
-          Desde {PRICES.standardMonth} $ al mes más impuestos, y puedes cancelar desde Skool cuando quieras.
+        <p class="hero__proof">
+          <span class="stars" aria-hidden="true">★★★★★</span>
+          {REVIEWS_RATING} en Skool · Más de 200.000 personas en Instagram · Visto en TEN
         </p>
       </div>
-      <Photo src="/fotos/rob-sol.jpg" alt="Rob, profesor británico de inglés" class="hero__photo" eager />
-    </div>
-    <Waves class="hero__waves" />
-  </section>
-
-  <section class="proof" aria-label="Quién soy en números">
-    <ul class="wrap proof__list">
-      <li><strong>Más de 200.000</strong> personas me siguen en Instagram como @profedeenglish_</li>
-      <li><strong>Casi 10 años</strong> dando clase a hispanohablantes</li>
-      <li><strong>Británico en España</strong> y aprendí español por inmersión</li>
-    </ul>
-  </section>
-
-  <section class="section">
-    <div class="wrap two-col">
-      <div>
-        <h2>¿Te suena alguna de estas frases?</h2>
-        <p class="prose-width">
-          Casi nunca es un problema de gramática, sino de práctica: casi nadie ha hablado lo suficiente, en situaciones reales y con alguien que le
-          corrija, como para que las frases salgan solas. Y eso sí se entrena.
-        </p>
-      </div>
-      <ul class="freezes">
-        {freezes.map((f) => <li>«{f}»</li>)}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section reto-home" aria-labelledby="h-reto">
-    <div class="wrap">
-      <div class="reto-home__card">
-        <div>
-          <span class="badge">Gratis · 5 días</span>
-          <h2 id="h-reto">Empieza por el reto de 5 días</h2>
-          <p>
-            Unos 10 minutos al día para descubrir qué es lo que te bloquea a ti, dejar de intentar hablar perfecto y tener frases preparadas para
-            cuando te quedas en blanco. Lo haces a tu ritmo y sin dejar tu correo.
-          </p>
-          <a class="btn btn--primary" href="/reto">Hacer el reto gratis</a>
-        </div>
-        <ol class="reto-home__days" role="list">
-          <li><span>1</span>Descubre qué te bloquea</li>
-          <li><span>2</span>Deja de intentar hablar perfecto</li>
-          <li><span>3</span>Frases de rescate</li>
-          <li><span>4</span>Tu escalera para hablar inglés</li>
-          <li><span>5</span>¿Notas la diferencia?</li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--atlas">
-    <div class="wrap">
-      <h2>Cómo lo trabajamos: el método ATLAS</h2>
-      <p class="prose-width section-intro">
-        Es la forma en la que organizo todo dentro de la comunidad, y cada letra es una parte del camino.
-      </p>
-      <ol class="atlas">
-        {
-          atlas.map(([letter, name, text]) => (
-            <li>
-              <span class="atlas__letter" aria-hidden="true">
-                {letter}
-              </span>
-              <div>
-                <h3>{name}</h3>
-                <p>{text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
+      <figure class="hero__tv hero-in hero-in-2">
+        <img
+          src="/fotos/rob-tv-ten.jpg"
+          alt="Rob en el plató de TEN, enseñando inglés a María Patiño"
+          width="1600"
+          height="887"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>Enseñando inglés a María Patiño en TEN</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="section section--navy" id="tus-90-dias">
     <div class="wrap">
-      <h2>Tus próximos 90 días</h2>
-      <p class="prose-width section-intro">Así pasas de quedarte en blanco a hablar con soltura.</p>
-      <ol class="week">
+      <h2 class="reveal">Tus próximos 90 días</h2>
+      <p class="journey__intro reveal">
+        Lo entiendes casi todo pero luego no te sale nada, y casi nunca es por la gramática, sino porque te ha faltado práctica real.
+      </p>
+      <ol class="journey">
         {
-          journey.map(([day, title, text]) => (
-            <li>
-              <span class="week__day">{day}</span>
+          journey.map(([day, title, text], i) => (
+            <li class={stagger[i]}>
+              <span class="journey__day">{day}</span>
               <h3>{title}</h3>
               <p>{text}</p>
             </li>
           ))
         }
       </ol>
-      <p class="week__included">Todo esto está incluido en el plan Standard. <strong>Con Premium, lo hacemos 1 a 1.</strong></p>
-      <a class="btn week__cta" href={skoolLink('home', 'tus_90_dias')}>Empieza tus 90 días</a>
+      <div class="journey__cta reveal">
+        <a class="btn btn--primary" href={skoolLink('home', 'tus_90_dias')}>Empieza tus 90 días</a>
+        <p>Todo incluido en la comunidad. <strong>Con Premium, lo hacemos 1 a 1.</strong></p>
+      </div>
     </div>
   </section>
 
   <section class="section">
     <div class="wrap">
-      <h2>Lo que dicen los miembros</h2>
-      <p class="prose-width section-intro">
-        La comunidad tiene una valoración de {REVIEWS_RATING} sobre 5 en Skool. Estas son tres de las reseñas, copiadas tal cual.
-      </p>
+      <div class="reviews__head reveal">
+        <h2>Lo que dicen en Skool</h2>
+        <p><span class="stars" aria-hidden="true">★★★★★</span> {REVIEWS_RATING} de media</p>
+      </div>
       <div class="reviews">
-        {featured.map((r) => <ReviewCard {...r} />)}
-      </div>
-      <p class="reviews__more"><a href="/opiniones">Lee todas las opiniones</a></p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap about">
-      <Photo src="/fotos/rob-madrid.jpg" alt="Rob en una cafetería con vistas a la Puerta del Sol, en Madrid" class="about__photo" />
-      <div class="about__text">
-        <h2>Hola, soy Rob</h2>
-        <p>
-          Soy británico y llevo casi diez años enseñando inglés a hispanohablantes. Vivo en España y aprendí español igual que te propongo a ti,
-          hablándolo, equivocándome y volviendo a intentarlo, así que conozco bien los sitios en los que uno se atasca, porque yo me atasqué en
-          los mismos pero al revés.
-        </p>
-        <p>
-          Escribo mis propios materiales y cursos, y en mis vídeos de Instagram, TikTok y YouTube enseño el inglés que de verdad vas a necesitar.
-        </p>
-        <a href="/sobre-mi">Lee mi historia completa</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section--prices" id="precios">
-    <div class="wrap">
-      <h2>Precios</h2>
-      <p class="prose-width section-intro">Dos formas de hacerlo: en la comunidad, o conmigo 1 a 1.</p>
-      <div class="plans">
-        <article class="plan">
-          <h3>Standard</h3>
-          <p class="plan__price"><span>{PRICES.standardMonth} $</span> al mes más impuestos</p>
-          <p class="plan__alt">o {PRICES.standardYear} $ al año</p>
-          <ul>
-            <li>Intercambios con nativos</li>
-            <li>5 clases en directo a la semana</li>
-            <li>Reto de 90 días para hablar sin bloquearte</li>
-            <li>Test de nivel y más de 100 horas de material</li>
-            <li>Te respondo en el foro en menos de 24 h</li>
-          </ul>
-          <a class="btn btn--ghost" href={skoolLink('home', 'precio_standard')}>Empieza con Standard</a>
-        </article>
-        <article class="plan plan--featured">
-          <h3>Premium</h3>
-          <p class="plan__price"><span>{PRICES.premiumYear} $</span> al año más impuestos</p>
-          <p class="plan__alt">Solo plan anual</p>
-          <p class="plan__promise">Que el mejor inglés de la sala sea el tuyo.</p>
-          <ul>
-            <li>Coaching 1 a 1 conmigo, con un plan hecho solo para ti</li>
-            <li>Empieces donde empieces y sea cual sea tu meta: trabajo, entrevistas, viajes o un examen</li>
-            <li>Todo lo de Standard incluido</li>
-          </ul>
-          <p class="plan__limited">Plazas limitadas, porque mi tiempo también lo es.</p>
-          <a class="btn btn--primary" href={SITE.whatsapp} rel="noopener">Escríbeme y lo hablamos</a>
-        </article>
-      </div>
-      <p class="microcopy plans__note">
-        Precios en dólares estadounidenses y sin impuestos. Skool añade el IVA u otros impuestos si corresponden en tu país y te muestra el importe
-        final antes de confirmar.
-      </p>
-      <p class="plans__whatsapp">¿Tienes dudas antes de empezar? <a href={SITE.whatsapp} rel="noopener">Escríbeme por WhatsApp</a>.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap faq-wrap">
-      <h2>Preguntas frecuentes</h2>
-      <div class="faq prose-width">
         {
-          faq.map((f) => (
-            <details>
-              <summary>{f.q}</summary>
-              <p>{f.a}</p>
-            </details>
+          homeReviews.map((r, i) => (
+            <div class={stagger[i]}>
+              <ReviewCard {...r} />
+            </div>
           ))
         }
       </div>
+      <p class="reviews__more reveal"><a href="/opiniones">Lee más opiniones de alumnos</a></p>
     </div>
   </section>
 
-  {
-    articles.length > 0 && (
-      <section class="section">
-        <div class="wrap">
-          <h2>Últimos artículos</h2>
-          <ul class="latest">
-            {articles.map((a) => (
-              <li>
-                <a href={`/articulos/${a.id}`}>{a.data.title}</a>
-                <time datetime={a.data.published.toISOString()}>{fmt(a.data.published)}</time>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    )
-  }
+  <section class="section section--white" id="precios">
+    <div class="wrap">
+      <h2 class="reveal">Dos formas de empezar</h2>
+      <div class="plans">
+        <article class="plan reveal">
+          <h3>En la comunidad</h3>
+          <p class="plan__price"><span>{PRICES.standardMonth} $</span> al mes más impuestos</p>
+          <p class="plan__alt">o {PRICES.standardYear} $ al año, y cancelas desde Skool cuando quieras</p>
+          <p class="plan__text">Intercambios con nativos, 5 clases en directo a la semana, el reto de 90 días y más de 100 horas de material.</p>
+          <a class="btn btn--primary" href={skoolLink('home', 'precio_standard')}>Empieza tus 90 días</a>
+        </article>
+        <article class="plan plan--premium reveal reveal-2">
+          <h3>Conmigo, 1 a 1</h3>
+          <p class="plan__price"><span>{PRICES.premiumYear} $</span> al año más impuestos</p>
+          <p class="plan__alt">Premium, solo anual y con plazas limitadas</p>
+          <p class="plan__text">
+            Coaching 1 a 1 con un plan hecho para tu meta, sea el trabajo, una entrevista, un viaje o un examen, y todo lo de la comunidad.
+          </p>
+          <a class="btn plan__wa" href={SITE.whatsapp} rel="noopener">Escríbeme y lo hablamos</a>
+        </article>
+      </div>
+      <p class="microcopy plans__note">
+        Precios en dólares estadounidenses y sin impuestos; Skool añade el IVA u otros impuestos si corresponden en tu país y te muestra el importe
+        final antes de confirmar. ¿Tienes dudas? <a href={SITE.whatsapp} rel="noopener">Escríbeme por WhatsApp</a> o mira las <a
+          href="/preguntas-frecuentes">preguntas frecuentes</a
+        >.
+      </p>
+    </div>
+  </section>
 
-  <section class="section final">
-    <div class="wrap final__inner">
-      <h2>Empieza a hablar esta misma semana</h2>
-      <a class="btn btn--primary" href={skoolLink('home', 'final')}>Empieza tus 90 días</a>
-      <p class="microcopy">Desde {PRICES.standardMonth} $ al mes más impuestos, y cancelas desde Skool cuando quieras.</p>
+  <section class="reto-strip">
+    <div class="wrap reto-strip__inner">
+      <Photo src="/fotos/rob-clase.jpg" alt="Rob preparando una clase con un libro de inglés" class="reto-strip__photo reveal" />
+      <div class="reveal reveal-2">
+        <h2>¿Aún no lo tienes claro?</h2>
+        <p>Empieza por el reto gratis de 5 días, que encontrarás en Recursos: unos 10 minutos al día y sin dejar tu correo.</p>
+        <a class="btn btn--navy" href="/reto">Hacer el reto gratis</a>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  /* Hero: the sentence ends in a gap-fill blank, literally "en blanco" */
+  .stars {
+    color: var(--coral);
+    letter-spacing: 0.1em;
+  }
+
+  /* Hero: headline and promise on the left, the TV appearance on the right */
   .hero {
     position: relative;
-    padding-top: clamp(2.5rem, 7vw, 5rem);
+    padding: clamp(2rem, 6vw, 5rem) 0 clamp(3.5rem, 8vw, 6.5rem);
   }
   /* Deckchair stripes: the one place they appear on the site */
   .hero__stripes {
@@ -322,31 +168,17 @@ const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 
   }
   .hero__grid {
     display: grid;
-    grid-template-columns: 1.45fr 1fr;
-    gap: clamp(2rem, 5vw, 4.5rem);
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4rem);
     align-items: center;
-    padding-bottom: clamp(2rem, 5vw, 3.5rem);
   }
   .hero h1 {
+    font-size: clamp(2.6rem, 5.4vw, 4.25rem);
+    max-width: 12em;
     margin-bottom: 0.45em;
-    font-size: clamp(2.4rem, 6.2vw, 3.7rem);
   }
-  .blank {
-    display: inline-block;
-    width: 3.2em;
-    height: 0.85em;
-    vertical-align: baseline;
-    border-bottom: 0.1em solid var(--sun);
-    transform-origin: left;
-    animation: draw-blank 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
-  }
-  @keyframes draw-blank {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
+  .hero .lede {
+    max-width: 34ch;
   }
   .hero__actions {
     display: flex;
@@ -358,219 +190,131 @@ const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 
   .hero__secondary {
     font-weight: 700;
   }
-  :global(.hero__photo) {
-    max-width: 27rem;
-    width: 100%;
-    justify-self: end;
-    aspect-ratio: 1 / 1;
-  }
-  .hero__waves {
-    margin-top: 0;
-  }
-
-  /* Proof row continues the sea from the hero waves */
-  .proof {
-    background: var(--sea);
-    color: var(--cream);
-  }
-  .proof__list {
-    list-style: none;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    padding-top: 0.5rem;
-    padding-bottom: 2.25rem;
-    font-size: 1rem;
-  }
-  .proof__list strong {
-    display: block;
-    font-size: 1.6rem;
-    line-height: 1.2;
-    color: var(--white);
-  }
-
-  /* ¿Te suena?: phrases as chat bubbles, like messages from a mate */
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: start;
-  }
-  .freezes {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 1rem;
-  }
-  .freezes li {
-    position: relative;
-    justify-self: start;
-    max-width: 30rem;
-    background: var(--cream);
-    border: var(--outline);
-    border-radius: var(--radius);
-    border-bottom-left-radius: 4px;
-    padding: 0.85rem 1.1rem;
-    font-size: 1.1rem;
-    line-height: 1.45;
-  }
-  .freezes li:nth-child(even) {
-    justify-self: end;
-    border-bottom-left-radius: var(--radius);
-    border-bottom-right-radius: 4px;
-    background: var(--navy);
-    color: var(--cream);
-  }
-
-  .section-intro {
-    margin-bottom: 2.5rem;
-  }
-
-  /* ATLAS acrostic */
-  .section--atlas {
-    border-top: var(--outline);
-    border-bottom: var(--outline);
-  }
-  .atlas {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 1.5rem;
-    max-width: 52rem;
-  }
-  .atlas li {
-    display: grid;
-    grid-template-columns: 4rem 1fr;
-    gap: 1.25rem;
-    align-items: start;
-  }
-  .atlas__letter {
-    font-family: var(--display);
-    font-size: 3.6rem;
-    line-height: 0.9;
-    color: var(--coral);
-    text-align: center;
-  }
-  .atlas h3 {
-    margin-bottom: 0.2rem;
-  }
-  .atlas p {
-    margin: 0;
-    max-width: 58ch;
-  }
-
-  /* First week, on navy */
-  .week {
-    list-style: none;
-    margin: 0 0 2.5rem;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-  }
-  .week li {
-    padding: 1.1rem 1.2rem 1.25rem;
-    border: 2px solid var(--cream);
-    border-radius: var(--radius);
-  }
-  .week__day {
-    display: inline-block;
-    background: var(--sun);
-    color: var(--navy);
-    font-weight: 700;
+  .hero__proof {
+    margin: 1.75rem 0 0;
     font-size: 0.95rem;
-    padding: 0.2rem 0.75rem;
-    border-radius: 999px;
-    margin-bottom: 0.6rem;
+    color: var(--navy-soft);
   }
-  .week h3 {
-    color: var(--cream);
-    font-size: 1.2rem;
+  .hero__tv {
+    margin: 0;
+  }
+  .hero__tv img {
+    width: 100%;
+    border-radius: 20px;
+  }
+  .hero__tv figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--navy-soft);
+  }
+
+  /* 90 days on navy: a line across the top, four stops along it */
+  #tus-90-dias h2 {
+    color: var(--sun);
+    margin-bottom: 0.4em;
+  }
+  .journey__intro {
+    max-width: 46ch;
+    font-size: 1.15em;
+    margin-bottom: 3rem;
+  }
+  .journey {
+    list-style: none;
+    margin: 0 0 3rem;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+    border-top: 2px solid var(--sea-light);
+  }
+  .journey li {
+    padding-top: 1.6rem;
+  }
+  .journey__day {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sun);
+    margin-bottom: 0.3rem;
+  }
+  .journey h3 {
+    color: var(--white);
+    font-size: 1.3rem;
     margin-bottom: 0.35rem;
   }
-  .week p {
+  .journey p {
     margin: 0;
   }
-  .week__included {
-    margin: 0 0 1.75rem;
+  .journey__cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
   }
-  .week__included strong {
+  .journey__cta p {
+    margin: 0;
+  }
+  .journey__cta strong {
     color: var(--sun);
   }
-  .week__cta {
-    background: var(--coral);
-    color: var(--white);
-    border-color: var(--cream);
-  }
-  .week__cta:hover {
-    background: #c9432d;
-    color: var(--white);
-  }
 
-  /* Reviews */
+  /* Reviews: two, side by side */
+  .reviews__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .reviews__head h2 {
+    margin: 0;
+  }
+  .reviews__head p {
+    margin: 0;
+    font-weight: 700;
+  }
   .reviews {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+  .reviews > div {
+    display: flex;
+  }
+  .reviews :global(.review) {
+    flex: 1;
   }
   .reviews__more {
-    margin: 1.5rem 0 0;
+    margin: 2rem 0 0;
     font-weight: 700;
-  }
-  .plans__whatsapp {
-    margin: 1rem 0 0;
-  }
-
-  /* About: the one tilted photo, like a postcard on the fridge */
-  .about {
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
-  }
-  :global(.about__photo) {
-    max-width: 22rem;
-    transform: rotate(-2deg);
-  }
-  .about__text {
-    max-width: var(--measure);
-  }
-  .about__text a {
-    font-weight: 700;
+    font-size: 1.1rem;
   }
 
   /* Prices */
-  .section--prices {
-    border-top: var(--outline);
+  .section--white {
+    background: var(--white);
   }
   .plans {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
-    max-width: 56rem;
-    align-items: stretch;
+    max-width: 60rem;
+    margin-top: 2rem;
   }
   .plan {
     background: var(--cream);
-    border: var(--outline);
-    border-radius: var(--radius);
-    padding: 1.75rem;
+    border-radius: var(--radius-lg);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
     display: flex;
     flex-direction: column;
   }
-  .plan--featured {
-    border: 3px solid var(--coral);
-  }
   .plan h3 {
-    font-size: 1.5rem;
-    color: var(--navy);
-    margin-bottom: 0.4rem;
-  }
-  .plan--featured h3 {
-    color: var(--coral);
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
   }
   .plan__price {
     margin: 0;
@@ -578,81 +322,72 @@ const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 
   }
   .plan__price span {
     font-weight: 700;
-    font-size: 2.6rem;
-    color: var(--navy);
+    font-size: 2.7rem;
     line-height: 1;
+    color: var(--navy);
     margin-right: 0.2rem;
   }
   .plan__alt {
+    margin: 0.35rem 0 1.25rem;
     font-size: 0.92rem;
     color: var(--navy-soft);
   }
-  .plan__promise {
-    text-wrap: balance;
-    font-weight: 700;
-    color: var(--coral);
-    font-size: 1.2rem;
-    margin: 0.25rem 0 0.25rem;
-  }
-  .plan__limited {
-    font-size: 0.92rem;
-    margin: 0 0 1rem;
-  }
-  .plan ul {
-    margin: 0.5rem 0 1.75rem;
-    padding-left: 1.2rem;
+  .plan__text {
     flex: 1;
-  }
-  .plan li {
-    margin-bottom: 0.55rem;
-  }
-  .plan li::marker {
-    color: var(--coral);
+    margin-bottom: 1.75rem;
   }
   .plan .btn {
     align-self: flex-start;
   }
+  .plan--premium {
+    background: var(--navy);
+    color: var(--cream);
+  }
+  .plan--premium h3 {
+    color: var(--sun);
+  }
+  .plan--premium .plan__price,
+  .plan--premium .plan__alt {
+    color: var(--cream);
+  }
+  .plan--premium .plan__price span {
+    color: var(--white);
+  }
+  .plan__wa {
+    background: var(--cream);
+    color: var(--navy);
+  }
+  .plan__wa:hover {
+    background: var(--white);
+    color: var(--navy);
+  }
   .plans__note {
-    max-width: 56rem;
+    max-width: 60rem;
     margin-top: 1.25rem;
   }
 
-  /* Latest articles */
-  .latest {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    max-width: var(--measure);
+  /* The free challenge, as a sunny strip before the footer */
+  .reto-strip {
+    background: var(--sun);
+    padding: clamp(3rem, 7vw, 5.5rem) 0;
+  }
+  .reto-strip__inner {
     display: grid;
-    gap: 1rem;
+    grid-template-columns: 15rem 1fr;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: center;
   }
-  .latest li {
-    padding: 1.1rem 1.3rem;
-    border: var(--outline);
-    border-radius: var(--radius);
-    display: flex;
-    flex-direction: column;
+  :global(.reto-strip__photo) {
+    width: 100%;
   }
-  .latest a {
-    font-weight: 700;
-    font-size: 1.25rem;
+  .reto-strip h2 {
     color: var(--navy);
-    text-decoration: none;
+    margin-bottom: 0.35em;
   }
-  .latest a:hover {
-    color: var(--sea);
-    text-decoration: underline;
-  }
-  .latest time {
-    font-size: 0.875rem;
-    color: var(--navy-soft);
-  }
-
-  .final__inner {
-    text-align: center;
-  }
-  .final h2 {
-    margin-bottom: 1.25rem;
+  .reto-strip p {
+    font-size: 1.15em;
+    max-width: 42ch;
+    margin-bottom: 1.5rem;
   }
 
   @media (max-width: 56rem) {
@@ -661,92 +396,23 @@ const fmt = (d: Date) => d.toLocaleDateString('es-ES', { day: 'numeric', month: 
     }
     .hero__grid,
     .reviews,
-    .two-col,
-    .about,
     .plans {
       grid-template-columns: 1fr;
     }
-    :global(.hero__photo) {
-      justify-self: start;
-      max-width: 19rem;
-    }
-    .proof__list {
-      grid-template-columns: 1fr;
-      gap: 1rem;
-    }
-    .week {
-      grid-template-columns: 1fr 1fr;
-    }
-    :global(.about__photo) {
-      max-width: 17rem;
-      margin-left: 0.5rem;
+    .journey {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  @media (max-width: 30rem) {
-    .week {
+  @media (max-width: 36rem) {
+    .journey {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .reto-strip__inner {
       grid-template-columns: 1fr;
     }
-    .atlas li {
-      grid-template-columns: 3rem 1fr;
-      gap: 0.9rem;
-    }
-    .atlas__letter {
-      font-size: 3rem;
-    }
-  }
-
-  .reto-home {
-    padding-top: 0;
-  }
-  .reto-home__card {
-    display: grid;
-    gap: 1.5rem;
-    background: var(--white);
-    border: var(--outline-thick);
-    border-radius: 18px;
-    outline: 5px solid var(--sun);
-    padding: 1.5rem 1.25rem;
-  }
-  .reto-home__card h2 {
-    margin: 0.7rem 0 0.5rem;
-  }
-  .reto-home__days {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.5rem;
-    align-content: center;
-  }
-  .reto-home__days li {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    font-weight: 700;
-    border: var(--outline);
-    border-radius: 10px;
-    padding: 0.5rem 0.8rem;
-    background: var(--cream);
-  }
-  .reto-home__days span {
-    flex-shrink: 0;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--sun);
-    border: var(--outline);
-    display: grid;
-    place-items: center;
-    font-family: var(--display);
-    font-weight: 400;
-    line-height: 1;
-  }
-  @media (min-width: 52rem) {
-    .reto-home__card {
-      grid-template-columns: 1.2fr 1fr;
-      gap: 2.5rem;
-      padding: 2.25rem;
-      align-items: center;
+    :global(.reto-strip__photo) {
+      max-width: 13rem;
     }
   }
 </style>

@@ -1,6 +1,11 @@
 ---
 import { SITE } from '../config';
 import Waves from './Waves.astro';
+interface Props {
+  /** Colour of the section just above the footer, so the waves sit on it */
+  above?: string;
+}
+const { above } = Astro.props;
 const year = new Date().getFullYear();
 const social = [
   { href: SITE.instagram, label: 'Instagram' },
@@ -9,7 +14,7 @@ const social = [
 ].filter((s) => s.href);
 ---
 
-<Waves />
+<Waves above={above} />
 <footer class="site-footer">
   <div class="wrap site-footer__inner">
     <div>
@@ -19,10 +24,10 @@ const social = [
     <nav aria-label="Pie de página" class="site-footer__links">
       <a href="/articulos">Artículos</a>
       <a href="/test-de-nivel">Test de nivel gratis</a>
-      <a href="/reto">Reto gratis de 5 días</a>
-      <a href="/recursos">Recursos gratis</a>
+      <a href="/recursos">Recursos y reto gratis</a>
       <a href="/sobre-mi">Sobre mí</a>
       <a href="/opiniones">Opiniones</a>
+      <a href="/preguntas-frecuentes">Preguntas frecuentes</a>
       <a href={SITE.whatsapp} rel="noopener">WhatsApp</a>
       <a href={`mailto:${SITE.email}`}>Correo</a>
       {social.map((s) => <a href={s.href} rel="me noopener">{s.label}</a>)}
@@ -61,7 +66,6 @@ const social = [
   }
   .site-footer__name img {
     border-radius: 8px;
-    border: 2px solid var(--cream);
   }
   .site-footer p {
     max-width: 38ch;

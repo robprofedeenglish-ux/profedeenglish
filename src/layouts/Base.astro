@@ -11,9 +11,11 @@ interface Props {
   type?: 'website' | 'article';
   schema?: object[];
   noindex?: boolean;
+  /** Background colour of the last section, so the footer waves sit on it */
+  footerAbove?: string;
 }
 
-const { title, description, image, type = 'website', schema = [], noindex = false } = Astro.props;
+const { title, description, image, type = 'website', schema = [], noindex = false, footerAbove } = Astro.props;
 // El build genera archivos .html, pero las URLs públicas (y las del sitemap) no llevan la extensión.
 const canonicalPath = Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/';
 const canonical = new URL(canonicalPath, SITE.url).toString();
@@ -56,6 +58,6 @@ const blockIndex = noindex || !SITE.launched;
     <main id="contenido">
       <slot />
     </main>
-    <Footer />
+    <Footer above={footerAbove} />
   </body>
 </html>

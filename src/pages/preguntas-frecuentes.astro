@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import { faq, faqSchema } from '../data/faq';
+import { SITE, skoolLink } from '../config';
+---
+
+<Base
+  title="Preguntas frecuentes"
+  description="Lo que más me preguntáis antes de entrar en la comunidad: niveles, precios, cómo cancelar, el acento y qué pasa si te da vergüenza hablar."
+  schema={[faqSchema]}
+>
+  <section class="section">
+    <div class="wrap">
+      <h1>Preguntas frecuentes</h1>
+      <p class="lede">Lo que más me preguntáis antes de empezar. Si tu duda no está aquí, escríbeme y te contesto yo.</p>
+      <div class="faq prose-width">
+        {
+          faq.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+      <div class="actions">
+        <a class="btn btn--primary" href={skoolLink('faq', 'faq')}>Empieza tus 90 días</a>
+        <a href={SITE.whatsapp} rel="noopener">Escríbeme por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lede {
+    margin-bottom: 2.5rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2.5rem;
+    font-weight: 700;
+  }
+</style>

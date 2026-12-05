@@ -24,6 +24,9 @@
   --wrap: 72rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --radius: 14px;
+  --radius-lg: 24px;
+  /* Soft divider: navy at low strength on cream, for lines that should be felt, not seen */
+  --line: #ddd3c2;
   --outline: 2px solid var(--navy);
   --outline-thick: 3px solid var(--navy);
 }
@@ -159,8 +162,19 @@ b {
   text-decoration: none;
   padding: 0.85rem 1.6rem;
   border-radius: 999px;
-  border: var(--outline);
-  transition: background-color 0.15s ease, color 0.15s ease;
+  border: 2px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+.btn--navy:hover {
+  background: #2b3b51;
+  color: var(--white);
 }
 .btn--primary {
   background: var(--coral);
@@ -214,12 +228,11 @@ b {
   max-width: 42ch;
 }
 
-/* Cards: postcard style, flat, with a navy outline */
+/* Cards: flat colour fields, no outline. White on cream pages; cream inside white sections. */
 .card {
-  background: var(--cream);
-  border: var(--outline);
-  border-radius: var(--radius);
-  padding: 1.5rem;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.25rem, 3vw, 2rem);
 }
 
 /* Small badge (sunshine) */
@@ -232,7 +245,6 @@ b {
   line-height: 1.2;
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
-  border: var(--outline);
 }
 
 /* Photos */
@@ -241,8 +253,7 @@ b {
   position: relative;
   aspect-ratio: 4 / 5;
   background: var(--cream);
-  border: var(--outline-thick);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   overflow: hidden;
 }
 .photo img {
@@ -267,8 +278,8 @@ b {
   width: 100%;
   aspect-ratio: 16 / 9;
   background: var(--navy) center / cover no-repeat;
-  border: var(--outline-thick);
-  border-radius: var(--radius);
+  border: 0;
+  border-radius: var(--radius-lg);
   cursor: pointer;
   overflow: hidden;
   padding: 0;
@@ -285,7 +296,6 @@ b {
   height: 4.4rem;
   border-radius: 50%;
   background: var(--coral);
-  border: var(--outline-thick);
   display: grid;
   place-items: center;
 }
@@ -306,11 +316,11 @@ b {
 
 /* FAQ */
 .faq details {
-  border-bottom: var(--outline);
-  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 0;
 }
 .faq details:first-of-type {
-  border-top: var(--outline);
+  border-top: 1px solid var(--line);
 }
 .faq summary {
   cursor: pointer;
@@ -343,6 +353,42 @@ b {
 }
 .faq details p {
   margin: 0.75rem 0 0;
+}
+
+/* Motion: the hero rises in on load, and anything marked .reveal rises in as it scrolls into view.
+   Pure CSS (scroll-driven animations), so no script, no storage and nothing to load. Browsers without
+   support simply show the content. Stagger siblings with .reveal-2 / -3 / -4. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.hero-in {
+  animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-in-2 {
+  animation-delay: 0.18s;
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-timeline: view();
+    animation-range: entry 5% entry 40%;
+  }
+  .reveal-2 {
+    animation-range: entry 12% entry 47%;
+  }
+  .reveal-3 {
+    animation-range: entry 19% entry 54%;
+  }
+  .reveal-4 {
+    animation-range: entry 26% entry 61%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
