@@ -8,8 +8,9 @@ interface Props {
   id: string;
   title: string;
   short?: boolean;
+  start?: number;
 }
-const { id, title, short = false } = Astro.props;
+const { id, title, short = false, start } = Astro.props;
 
 let poster: string | null = null;
 try {
@@ -25,6 +26,7 @@ try {
     type="button"
     class:list={['lite-yt', { 'lite-yt--short': short }]}
     data-yt={id}
+    data-start={start}
     data-title={title}
     style={poster ? `background-image:url(${poster})` : undefined}
     aria-label={`Ver el vídeo: ${title}`}
@@ -40,7 +42,8 @@ try {
       'click',
       () => {
         const iframe = document.createElement('iframe');
-        iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0`;
+        const start = btn.dataset.start ? `&start=${btn.dataset.start}` : '';
+        iframe.src = `https://www.youtube-nocookie.com/embed/${btn.dataset.yt}?autoplay=1&rel=0${start}`;
         iframe.title = btn.dataset.title || 'Vídeo';
         iframe.allow = 'accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture';
         iframe.allowFullscreen = true;

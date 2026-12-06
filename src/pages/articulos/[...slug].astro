@@ -104,14 +104,14 @@ const articleSchema = {
         )
       }
 
-      {data.videoFirst && data.youtubeId && <div class="article__video"><LiteYouTube id={data.youtubeId} title={data.videoTitle ?? data.title} /></div>}
+      {data.videoFirst && data.youtubeId && <div class="article__video"><LiteYouTube id={data.youtubeId} title={data.videoTitle ?? data.title} start={data.youtubeStart} /></div>}
 
       <div class="short-answer">
         <p class="short-answer__label">Respuesta corta</p>
         <p>{data.shortAnswer}</p>
       </div>
 
-      {!data.videoFirst && data.youtubeId && <div class="article__video"><LiteYouTube id={data.youtubeId} title={data.videoTitle ?? data.title} /></div>}
+      {!data.videoFirst && data.youtubeId && <div class="article__video"><LiteYouTube id={data.youtubeId} title={data.videoTitle ?? data.title} start={data.youtubeStart} /></div>}
 
       <p class="ask-top">
         ¿Prefieres trabajarlo hablando conmigo y con más gente?

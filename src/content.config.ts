@@ -25,6 +25,8 @@ const articulos = defineCollection({
     // ID del vídeo de YouTube (lo que va después de v= o de /shorts/)
     youtubeId: z.string().optional(),
     videoTitle: z.string().optional(),
+    // Segundo en el que empieza el vídeo (para emisiones largas): el t= del enlace de YouTube, en segundos
+    youtubeStart: z.number().int().nonnegative().optional(),
     // En páginas de pronunciación el vídeo va antes que la respuesta corta
     videoFirst: z.boolean().default(false),
     // Páginas que comparan con otras empresas: muestra el aviso legal de comparativa
