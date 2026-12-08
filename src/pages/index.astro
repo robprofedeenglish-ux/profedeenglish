@@ -29,12 +29,27 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
   schema={[organization, website]}
   footerAbove="var(--sun)"
 >
+  <!-- Hero (Dec 2026): the TEN clip playing silently on a loop behind the words, with both of us in shot.
+       The poster is a frame of the same clip, so the page looks right before the video starts. -->
   <section class="hero">
-    <span class="hero__stripes" aria-hidden="true"></span>
-    <div class="wrap hero__grid">
+    <video
+      class="hero__media"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      poster="/fotos/ten-plato-poster.jpg"
+      width="1920"
+      height="610"
+      aria-hidden="true"
+    >
+      <source src="/fotos/ten-plato.mp4" type="video/mp4" />
+    </video>
+    <div class="wrap hero__inner">
       <div class="hero__text hero-in">
         <h1>Que el mejor inglés de la sala sea el tuyo</h1>
-        <p class="lede">
+        <p class="hero__lede">
           Si entiendes inglés pero te quedas en blanco al hablar, en 90 días te sueltas, con clases en directo e intercambios con nativos.
         </p>
         <div class="hero__actions">
@@ -46,20 +61,15 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
           {REVIEWS_RATING} en Skool · Más de 200.000 personas en Instagram
         </p>
       </div>
-      <figure class="hero__tv hero-in hero-in-2">
-        <img
-          src="/fotos/rob-tv-ten.jpg"
-          alt="Rob en el plató de TEN, enseñando inglés a María Patiño"
-          width="1600"
-          height="887"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <figcaption>Enseñando inglés a María Patiño en TEN</figcaption>
-      </figure>
+      <p class="hero__caption hero-in hero-in-2">Enseñando inglés a María Patiño en TEN</p>
     </div>
   </section>
+  <script>
+    // People who ask their device for less motion get the still frame instead of the loop
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelector<HTMLVideoElement>('.hero__media')?.pause();
+    }
+  </script>
 
   <section class="section section--navy" id="tus-90-dias">
     <div class="wrap">
@@ -157,60 +167,75 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
     letter-spacing: 0.1em;
   }
 
-  /* Hero: headline and promise on the left, the TV appearance on the right */
+  /* Hero: the TV still filling the width with both of us in shot, words in the bottom left.
+     Height is capped so the wide still never crops María or Rob out. A flat navy wash
+     (no gradient) keeps the cream text readable over the photo. */
   .hero {
     position: relative;
-    padding: clamp(2rem, 6vw, 5rem) 0 clamp(3.5rem, 8vw, 6.5rem);
+    min-height: min(calc(100svh - 76px), 46vw);
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    background: var(--navy);
+    color: var(--cream);
   }
-  /* Deckchair stripes: the one place they appear on the site */
-  .hero__stripes {
+  .hero__media {
     position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 34px;
-    background: repeating-linear-gradient(90deg, var(--coral) 0 10px, var(--cream) 10px 17px);
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
   }
-  .hero__grid {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
-    gap: clamp(2rem, 5vw, 4rem);
-    align-items: center;
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(30 42 58 / 0.66);
+  }
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-top: 6rem;
+    padding-bottom: clamp(2rem, 5vw, 3.5rem);
   }
   .hero h1 {
-    font-size: clamp(2.6rem, 5.4vw, 4.25rem);
-    max-width: 12em;
-    margin-bottom: 0.45em;
+    color: var(--cream);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    max-width: 13em;
+    margin-bottom: 0.4em;
   }
-  .hero .lede {
-    max-width: 34ch;
+  .hero__lede {
+    font-size: 1.15em;
+    max-width: 40ch;
   }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.5rem;
-    margin-top: 1.75rem;
+    margin-top: 1.5rem;
   }
   .hero__secondary {
     font-weight: 700;
+    color: var(--cream);
   }
   .hero__proof {
-    margin: 1.75rem 0 0;
+    margin: 1.5rem 0 0;
     font-size: var(--text-sm);
-    color: var(--navy-soft);
   }
-  .hero__tv {
+  .hero .stars {
+    color: var(--sun);
+  }
+  .hero__caption {
+    flex: none;
     margin: 0;
-  }
-  .hero__tv img {
-    width: 100%;
-    border-radius: 20px;
-  }
-  .hero__tv figcaption {
-    margin-top: 0.75rem;
     font-size: var(--text-sm);
-    color: var(--navy-soft);
   }
 
   /* 90 days on navy: a line across the top, four stops along it */
@@ -404,10 +429,6 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
   }
 
   @media (max-width: 56rem) {
-    .hero__stripes {
-      display: none;
-    }
-    .hero__grid,
     .reviews,
     .plans {
       grid-template-columns: 1fr;
@@ -421,6 +442,46 @@ const stagger = ['reveal', 'reveal reveal-2', 'reveal reveal-3', 'reveal reveal-
     }
   }
   @media (max-width: 36rem) {
+    /* On a phone the still sits on top as a wide strip (both of us in shot, no blurry zoom)
+       and the words go underneath */
+    .hero {
+      display: block;
+      min-height: 0;
+      /* cream under the strip, so it doesn't run into the navy section that follows */
+      background: var(--cream);
+      color: var(--navy);
+    }
+    .hero h1 {
+      color: var(--coral);
+    }
+    .hero__secondary {
+      color: var(--sea);
+    }
+    .hero .stars {
+      color: var(--coral);
+    }
+    .hero__caption,
+    .hero__proof {
+      color: var(--navy-soft);
+    }
+    .hero__media {
+      position: static;
+      height: auto;
+      aspect-ratio: 2.4 / 1;
+    }
+    .hero::after {
+      display: none;
+    }
+    .hero__inner {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      padding-top: 1.75rem;
+    }
+    .hero__caption {
+      order: -1;
+      margin-top: -0.75rem;
+    }
     .journey {
       grid-template-columns: 1fr;
       gap: 1.5rem;
