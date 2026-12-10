@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exchange Pairer</title>
+<style>
+:root {
+  --ink: #1b2a41; --muted: #6b7684; --line: #e3e6ea; --bg: #f6f4ef; --card: #fff;
+  --en: #1f5fa8; --en-bg: #e6eef8; --es: #b4432a; --es-bg: #f8e9e4;
+  --accent: #1b2a41; --warn: #9a6200; --warn-bg: #fff4dc; --err: #a12a2a; --err-bg: #fbe5e5; --ok-bg: #e5f4ea;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+#app { max-width: 640px; margin: 0 auto; padding: 14px 12px 28px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 12px; }
+h1 { font-size: 18px; margin: 0; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0; }
+h3 { font-size: 13px; margin: 0; }
+.sub { margin: 2px 0 0; color: var(--muted); font-size: 12px; }
+.counts { display: flex; gap: 6px; }
+.counts span { font-weight: 700; font-size: 13px; padding: 3px 9px; border-radius: 999px; }
+.c-en { color: var(--en); background: var(--en-bg); }
+.c-es { color: var(--es); background: var(--es-bg); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+.row, .roundhead { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.roundhead { margin-bottom: 10px; }
+.muted { color: var(--muted); font-size: 12px; }
+.hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; }
+.timer { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 15px; }
+.settings { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-bottom: 10px; }
+.settings label { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.settings input, .settings select { font: inherit; color: var(--ink); padding: 5px 7px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.settings input { width: 58px; }
+.btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.btn { font: inherit; font-weight: 600; border: 1px solid var(--accent); background: var(--accent); color: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+.btn.ghost { background: #fff; color: var(--accent); border-color: var(--line); }
+.btn.small { padding: 4px 10px; font-size: 12px; }
+.btn:disabled { opacity: .5; cursor: default; }
+.link { font: inherit; font-size: 12px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+.msg { padding: 9px 12px; border-radius: 9px; margin-bottom: 12px; font-size: 13px; }
+.msg.warn { background: var(--warn-bg); color: var(--warn); }
+.msg.error { background: var(--err-bg); color: var(--err); }
+.msg.ok { background: var(--ok-bg); }
+.warnline { color: var(--warn); font-size: 12.5px; margin: 8px 0 0; }
+.warn { color: var(--warn); }
+.planinfo { font-size: 12.5px; color: var(--muted); margin: 4px 0 6px; }
+ol.rooms { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+ol.rooms li { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; padding: 7px 9px; border: 1px solid var(--line); border-radius: 9px; }
+.rn { font-size: 11px; color: var(--muted); width: 100%; }
+.chip { font-size: 12.5px; padding: 2px 8px; border-radius: 6px; background: #eef0f3; }
+.pending { color: var(--muted); margin-left: -3px; }
+.waiting { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+ul.wlist { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+ul.wlist li { display: flex; align-items: center; gap: 6px; }
+ul.wlist li .btn { margin-left: auto; }
+.check { display: flex; align-items: center; gap: 6px; font-size: 12.5px; margin-top: 10px; color: var(--muted); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 8px; }
+.filters button { font: inherit; font-size: 12px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 3px 10px; cursor: pointer; color: var(--muted); }
+.filters button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+ul.plist { list-style: none; margin: 0; padding: 0; }
+.person { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+.person:first-child { border-top: 0; }
+.person.is-skip .name { color: var(--muted); }
+.who { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.name { font-weight: 600; overflow-wrap: anywhere; }
+.role { font-size: 11px; color: var(--muted); }
+.tag { font-size: 10.5px; padding: 1px 6px; border-radius: 5px; white-space: nowrap; }
+.tag-ok { background: #eef0f3; color: var(--muted); }
+.tag-you { background: #eef0f3; color: var(--ink); }
+.tag-guess { background: var(--warn-bg); color: var(--warn); }
+.tag-q { background: var(--err-bg); color: var(--err); }
+.ctrl { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { font: inherit; font-size: 12px; font-weight: 700; border: 0; background: #fff; color: var(--muted); padding: 5px 9px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button.on.en { background: var(--en); color: #fff; }
+.seg button.on.es { background: var(--es); color: #fff; }
+.pairbtn { font: inherit; font-size: 11.5px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 7px; padding: 5px 8px; cursor: pointer; min-width: 82px; }
+.pairbtn.off { color: var(--muted); background: #f1f1f1; }
+.empty { color: var(--muted); padding: 8px 0; }
+footer { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 2px; }
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:20px;color:#6b7684">Loading…</p></div>
+<script>window.XP_NO_STORAGE = true;</script>
+<script src="/zoom-pairer-sdk.js"></script>
+<script>
+// ---- names.js ----
+/* Language detection from Zoom display names.
+   1. An explicit tag (ES / EN, flags, ESP / ENG) is treated as certain.
+   2. Otherwise we guess from hints: accents and ñ, "iPhone de ...", "...'s iPhone",
+      and lists of common first names and surnames.
+   Shared names (Daniel, Laura, Maria, David...) give no first-name signal. */
+
+var LangDetect = (function () {
+  function strip(s) {
+    return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  }
+  function set(str) {
+    var o = Object.create(null);
+    str.split(/\s+/).forEach(function (w) { if (w) o[w] = true; });
+    return o;
+  }
+
+  var ES_FIRST = set(
+    'andres alejandro alejandra alberto alfonso alfredo alvaro amparo antonio antonia araceli ' +
+    'arturo asuncion aurora beatriz begona benito blanca borja candela carmen carmelo carlos carla ' +
+    'catalina cayetana celia cesar concepcion concha consuelo cristina cristobal dolores diego domingo ' +
+    'eduardo elena eloy emilio encarnacion enrique enol esperanza esteban eugenia ezequiel federico ' +
+    'felipe fernando fernanda francisco fran gabriela gerardo gonzalo graciela guadalupe guillermo ' +
+    'gustavo hector hugo ignacio inaki inmaculada inma iker isidro jacinto jaime javier jesus jimena ' +
+    'joaquin jorge jose josefa josefina juan juana juanjo julian lorena lourdes luis luisa lucia ' +
+    'macarena manuel manuela manolo marcos margarita mariano marisol marta mateo mercedes miguel ' +
+    'milagros mireia montserrat montse nacho natividad nieves nicolas nuria octavio pablo paco paloma ' +
+    'pedro pepe pilar purificacion rafael ramon raquel raul reyes ricardo rocio rodrigo roberto ' +
+    'rosario salvador santiago sergio soledad susana teodoro tomas ursula valentina vanesa veronica ' +
+    'vicente xavier ximena yolanda agustin adrian ainhoa aitana almudena anabel angeles ascension ' +
+    'clemente conchi enriqueta estefania eusebio fermin gema gloria herminia ines inigo itziar ' +
+    'jacobo lucas maite maribel mariluz marina mariola noelia olga pascual pau patricia penelope ' +
+    'remedios ruben sagrario sonsoles tania txema yago zoraida ivan oscar alba aina marc jordi ' +
+    'nerea leire unai aritz maialen ane xabier gorka koldo mikel'
+  );
+
+  var EN_FIRST = set(
+    'john james michael mike robert rob bob william will bill richard rick thomas tom christopher ' +
+    'chris matthew matt anthony tony mark steven steve paul andrew andy joshua josh kevin brian ' +
+    'george edward ed ryan jason jeff jeffrey gary timothy tim jack harry oliver charlie ben ' +
+    'benjamin sam luke peter pete simon graham nigel ian neil stuart gareth craig darren dean wayne ' +
+    'kyle tyler brandon justin austin connor liam noah ethan mason logan jacob aiden dylan alfie ' +
+    'archie freddie henry jake callum lewis kieran declan sean shaun patrick colin keith derek ' +
+    'barry trevor terry harold walter arthur frank fred gerald ronald ron donald don kenneth ken ' +
+    'larry scott eric gregory greg jonathan jon nathan nate zachary zach phil philip emily jessica ' +
+    'jennifer jen sarah karen nancy betty lisa ashley kimberly kim amy rebecca becky rachel hannah ' +
+    'chloe charlotte amelia olivia grace lucy sophie katie kate kathryn megan lauren heather susan ' +
+    'sue linda barbara elizabeth liz beth mary margaret maggie helen claire nicola nicky joanne jo ' +
+    'samantha abigail abby madison taylor brittany tiffany stephanie steph melissa michelle amanda ' +
+    'angela deborah debbie sharon cynthia kathleen shirley donna carol ruth janet judith joyce ' +
+    'jean joan jane janice julie wendy tracy tracey kelly kerry stacey gemma holly poppy daisy ' +
+    'ellie millie molly evie isla freya imogen harriet florence lily jasmine ava mia ella bethany ' +
+    'courtney chelsea kayla brooke morgan shannon caitlin erin bridget siobhan fiona eileen maureen ' +
+    'colleen kirsty lindsay lindsey leah naomi zoe abbie jade georgia alice'
+  );
+
+  // Names common in both languages give no signal on their own.
+  var SHARED = set(
+    'maria daniel david laura sara sofia sophia julia anna ana eva irene emma paula martin alex ' +
+    'alexander alexandra victoria monica silvia sonia rosa ricky lola marco nick adam noel diana ' +
+    'natalia lara mario marcela samuel gabriel victor angel nora clara elisa elisabet isabel isabella ' +
+    'teresa rita sandra carolina andrea vanessa cristian christian sebastian joel jonas leo mateus ' +
+    'nico olivia alicia adriana erika erica'
+  );
+
+  var ES_SURNAME = set(
+    'garcia rodriguez martinez lopez gonzalez perez sanchez ramirez torres flores rivera gomez diaz ' +
+    'hernandez moreno jimenez ruiz alvarez romero navarro dominguez gutierrez vazquez ramos castro ' +
+    'ortiz rubio molina delgado morales suarez ortega serrano blanco munoz iglesias fernandez gil ' +
+    'marin sanz nunez medina garrido cortes castillo santos guerrero lozano cano prieto mendez cruz ' +
+    'calvo gallego vidal leon herrera marquez pena cabrera campos vega fuentes carrasco diez caballero ' +
+    'reyes nieto aguilar pascual herrero montero lorenzo hidalgo gimenez ibanez ferrer duran santiago ' +
+    'benitez mora vicente arias vargas carmona crespo roman pastor soto saez velasco moya soler parra ' +
+    'esteban bravo gallardo rojas pardo merino franco espinosa izquierdo lara rivas silva rios ' +
+    'cabello vera mendoza cuesta'
+  );
+
+  var EN_SURNAME = set(
+    'smith johnson williams brown jones miller davis wilson taylor anderson thomas jackson white ' +
+    'harris thompson clark lewis walker hall allen young king wright scott green baker adams nelson ' +
+    'hill campbell mitchell roberts carter phillips evans turner parker collins edwards stewart ' +
+    'morris murphy cook rogers morgan cooper peterson bailey reed kelly howard cox ward richardson ' +
+    'watson brooks wood bennett gray grey hughes price sanders myers long ross foster tyson jenkins ' +
+    'perry powell russell sullivan fisher ellis harrison gibson mcdonald wallace woods cole west ' +
+    'jordan owens reynolds hamilton graham wells kennedy butler barnes webb simpson stevens tucker ' +
+    'porter hunter hicks crawford henry boyd mason kelley black holmes palmer robertson knight ' +
+    'lawrence hudson spencer gardner stephens payne pierce berry matthews arnold wagner willis ' +
+    'ray watkins olson carroll duncan snyder hart cunningham bradley lane andrews riley armstrong ' +
+    'carpenter weaver greene lawson fields ryan schmidt fox shaw burns gordon walsh'
+  );
+
+  // Explicit tags. Capital ES / EN anywhere as a standalone token, or lower case
+  // at the very start or end of the name.
+  var TAG_ES = /(^|[\s(\[{\-_|/.,:;])(ES|ESP|ESPA[ÑN]OL|SPA)(?=$|[\s)\]}\-_|/.,:;])/;
+  var TAG_EN = /(^|[\s(\[{\-_|/.,:;])(EN|ENG|ENGLISH)(?=$|[\s)\]}\-_|/.,:;])/;
+  var TAG_ES_EDGE = /^\s*[(\[]?\s*es\s*[)\]]?[\s\-_|:]|[\s\-_|(\[]\s*es\s*[)\]]?\s*$/i;
+  var TAG_EN_EDGE = /^\s*[(\[]?\s*en\s*[)\]]?[\s\-_|:]|[\s\-_|(\[]\s*en\s*[)\]]?\s*$/i;
+  var FLAG_ES = /\u{1F1EA}\u{1F1F8}|\u{1F1F2}\u{1F1FD}|\u{1F1E6}\u{1F1F7}|\u{1F1E8}\u{1F1F4}|\u{1F1E8}\u{1F1F1}|\u{1F1F5}\u{1F1EA}|\u{1F1FB}\u{1F1EA}|\u{1F1FA}\u{1F1FE}|\u{1F1EA}\u{1F1E8}/u;
+  var FLAG_EN = /\u{1F1EC}\u{1F1E7}|\u{1F1FA}\u{1F1F8}|\u{1F1E8}\u{1F1E6}|\u{1F1E6}\u{1F1FA}|\u{1F1EE}\u{1F1EA}|\u{1F1F3}\u{1F1FF}|\u{1F3F4}\u{E0067}\u{E0062}/u;
+
+  function detectTag(name) {
+    var es = TAG_ES.test(name) || TAG_ES_EDGE.test(name) || FLAG_ES.test(name);
+    var en = TAG_EN.test(name) || TAG_EN_EDGE.test(name) || FLAG_EN.test(name);
+    if (es && !en) return 'ES';
+    if (en && !es) return 'EN';
+    return null; // none, or contradictory
+  }
+
+  function cleanName(name) {
+    return String(name || '')
+      .replace(/\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|[\u{E0020}-\u{E007F}]/gu, ' ')
+      .replace(/[(\[{]\s*(ES|EN|ESP|ENG|SPA)\s*[)\]}]/gi, ' ')
+      .replace(/(^|[\s\-_|/.,:;])(ES|EN|ESP|ENG|SPA|ESPA[ÑN]OL|ENGLISH)(?=$|[\s\-_|/.,:;])/g, ' ')
+      .replace(/^\s*(es|en)[\s\-_|:]+/i, '')
+      .replace(/[\s\-_|:]+(es|en)\s*$/i, '')
+      .replace(/[\-_|]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function guess(name) {
+    var raw = String(name || '');
+    var score = 0; // positive = Spanish, negative = English
+    var reasons = [];
+
+    if (/[ñÑáéíóúÁÉÍÓÚ]/.test(raw)) { score += 2; reasons.push('accent'); }
+    if (/\b(iphone|ipad|galaxy|samsung|xiaomi|redmi|huawei|pc|portatil|movil|móvil|android)\s+de\b/i.test(raw)) {
+      score += 3; reasons.push('"de" device name');
+    }
+    if (/'s\s+(iphone|ipad|galaxy|samsung|pixel|phone|macbook|mac|pc|laptop|android)/i.test(raw)) {
+      score -= 3; reasons.push("'s device name");
+    }
+
+    var cleaned = cleanName(raw)
+      .replace(/\b(iphone|ipad|galaxy|samsung|xiaomi|redmi|huawei|pixel|macbook|android|phone|laptop|movil|móvil|portatil|pc|mac)\b/gi, ' ')
+      .replace(/'s\b/gi, ' ')
+      .replace(/\bde\b/gi, ' ');
+    var words = strip(cleaned).split(/[^a-z]+/).filter(Boolean);
+
+    if (words.length) {
+      var first = words[0];
+      if (!SHARED[first]) {
+        if (ES_FIRST[first]) { score += 2; reasons.push('first name'); }
+        else if (EN_FIRST[first]) { score -= 2; reasons.push('first name'); }
+      }
+      // compound Spanish first names: "Maria Jose", "Jose Luis", "Juan Carlos"
+      if (words.length > 1 && (first === 'maria' || first === 'jose' || first === 'juan') && ES_FIRST[words[1]]) {
+        score += 2; reasons.push('compound name');
+      }
+      for (var i = 1; i < words.length; i++) {
+        if (ES_SURNAME[words[i]]) { score += 1; reasons.push('surname'); }
+        else if (EN_SURNAME[words[i]]) { score -= 1; reasons.push('surname'); }
+      }
+    }
+
+    if (score >= 1) return { lang: 'ES', strength: score, reasons: reasons };
+    if (score <= -1) return { lang: 'EN', strength: -score, reasons: reasons };
+    return { lang: null, strength: 0, reasons: reasons };
+  }
+
+  /* Returns { lang: 'EN'|'ES'|null, source: 'tag'|'guess'|null, display } */
+  function detect(name) {
+    var tag = detectTag(String(name || ''));
+    var display = cleanName(name) || String(name || '');
+    if (tag) return { lang: tag, source: 'tag', display: display };
+    var g = guess(name);
+    return { lang: g.lang, source: g.lang ? 'guess' : null, display: display, reasons: g.reasons };
+  }
+
+  // Key used to remember people between rounds and sessions.
+  function keyFor(name) {
+    return strip(cleanName(name)).replace(/[^a-z0-9 ]+/g, '').replace(/\s+/g, ' ').trim() || strip(String(name || ''));
+  }
+
+  return { detect: detect, keyFor: keyFor, cleanName: cleanName, detectTag: detectTag, guess: guess };
+})();
+
+
+
+// ---- pairing.js ----
+/* Pairing rules
+   - Every room has at least one native English and one native Spanish speaker.
+   - Rooms are pairs; when one side is bigger, its extra people make trios (2 + 1).
+   - If one side is more than double the other, the people left over stay in the
+     main room for that round. Whoever has waited least waits now, so the same
+     people don't keep missing out.
+   - Across a session the search avoids (in order of importance):
+       1. two people meeting again,
+       2. the same people being in trios again,
+     and picks randomly among equally good options. */
+
+var Pairing = (function () {
+  var W_REPEAT = 1000; // per previous meeting of a pair
+  var W_TRIO = 40;     // per previous trio, for each member of a new trio
+
+  function newHistory() {
+    return { pairs: {}, trios: {}, waits: {}, rounds: 0 };
+  }
+
+  function pairKey(a, b) { return a < b ? a + '\u0001' + b : b + '\u0001' + a; }
+  function met(h, a, b) { return h.pairs[pairKey(a, b)] || 0; }
+
+  function shuffle(arr, rnd) {
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(rnd() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* en, es: arrays of person keys. Returns
+     { rooms: [[keys]], waiting: [keys], repeats: n } */
+  function planRound(en, es, h, opts) {
+    opts = opts || {};
+    var rnd = opts.random || Math.random;
+    h = h || newHistory();
+
+    if (!en.length || !es.length) {
+      return { rooms: [], waiting: en.concat(es), repeats: 0, reason: !en.length && !es.length ? 'nobody' : (!en.length ? 'no-en' : 'no-es') };
+    }
+
+    var big = en.length >= es.length ? en : es;
+    var small = big === en ? es : en;
+    var s = small.length;
+    var surplus = big.length - s;
+    var trios = Math.min(surplus, s);
+    var waitCount = surplus - trios;
+
+    // Who waits in the main room: fewest waits so far, random among ties.
+    var waiting = [];
+    var bigPool = big;
+    if (waitCount > 0) {
+      var order = shuffle(big, rnd).sort(function (a, b) { return (h.waits[a] || 0) - (h.waits[b] || 0); });
+      waiting = order.slice(0, waitCount);
+      var wset = {}; waiting.forEach(function (k) { wset[k] = true; });
+      bigPool = big.filter(function (k) { return !wset[k]; });
+    }
+
+    // Layout: room i holds S[i] and B[i]; rooms 0..trios-1 also hold B[s + i].
+    function cost(S, B) {
+      var c = 0;
+      for (var i = 0; i < s; i++) {
+        c += W_REPEAT * met(h, S[i], B[i]);
+        if (i < trios) {
+          var x = B[s + i];
+          c += W_REPEAT * (met(h, S[i], x) + met(h, B[i], x));
+          c += W_TRIO * ((h.trios[S[i]] || 0) + (h.trios[B[i]] || 0) + (h.trios[x] || 0));
+        }
+      }
+      return c;
+    }
+
+    var best = null, bestCost = Infinity;
+    var restarts = opts.restarts || 30;
+    for (var r = 0; r < restarts; r++) {
+      var S = shuffle(small, rnd);
+      var B = shuffle(bigPool, rnd);
+      var c = cost(S, B);
+      var improved = true, guard = 0;
+      while (improved && guard++ < 200) {
+        improved = false;
+        for (var arrIdx = 0; arrIdx < 2; arrIdx++) {
+          var A = arrIdx === 0 ? B : S;
+          for (var i = 0; i < A.length; i++) {
+            for (var j = i + 1; j < A.length; j++) {
+              var t = A[i]; A[i] = A[j]; A[j] = t;
+              var nc = cost(S, B);
+              if (nc < c) { c = nc; improved = true; }
+              else { t = A[i]; A[i] = A[j]; A[j] = t; }
+            }
+          }
+        }
+      }
+      if (c < bestCost) { bestCost = c; best = { S: S.slice(), B: B.slice() }; }
+      if (bestCost === 0) break;
+    }
+
+    var rooms = [];
+    for (var k = 0; k < s; k++) {
+      var room = [best.S[k], best.B[k]];
+      if (k < trios) room.push(best.B[s + k]);
+      rooms.push(room);
+    }
+    rooms = shuffle(rooms, rnd); // so trios aren't always the first rooms
+
+    return { rooms: rooms, waiting: waiting, repeats: countRepeats(rooms, h) };
+  }
+
+  function countRepeats(rooms, h) {
+    var n = 0;
+    rooms.forEach(function (room) {
+      for (var i = 0; i < room.length; i++)
+        for (var j = i + 1; j < room.length; j++)
+          if (met(h, room[i], room[j])) n++;
+    });
+    return n;
+  }
+
+  // Record a round once the rooms have actually opened.
+  function commit(h, rooms, waiting) {
+    rooms.forEach(function (room) {
+      for (var i = 0; i < room.length; i++)
+        for (var j = i + 1; j < room.length; j++) {
+          var k = pairKey(room[i], room[j]);
+          h.pairs[k] = (h.pairs[k] || 0) + 1;
+        }
+      if (room.length >= 3) room.forEach(function (p) { h.trios[p] = (h.trios[p] || 0) + 1; });
+    });
+    (waiting || []).forEach(function (p) { h.waits[p] = (h.waits[p] || 0) + 1; });
+    h.rounds++;
+  }
+
+  /* Best room for someone arriving while rooms are open.
+     rooms: [{ id, members: [{ key, lang }] }]. Returns room id or null. */
+  function placeLate(person, rooms, h) {
+    var other = person.lang === 'EN' ? 'ES' : 'EN';
+    var best = null, bestScore = Infinity;
+    rooms.forEach(function (room) {
+      var mine = 0, theirs = 0, rep = 0, trio = 0;
+      room.members.forEach(function (m) {
+        if (m.lang === person.lang) mine++; else if (m.lang === other) theirs++;
+        rep += met(h, person.key, m.key);
+      });
+      if (theirs === 0) return; // must have someone to practise with
+      var size = room.members.length;
+      var score;
+      if (size <= 1) score = 0;                    // someone on their own: best of all
+      else if (size === 2) score = 100;            // pair becomes a trio
+      else if (mine < theirs) score = 300;         // 1+2 becomes 2+2
+      else score = 5000;                           // would get crowded
+      score += W_REPEAT * rep + W_TRIO * (h.trios[person.key] || 0) + Math.random();
+      if (score < bestScore) { bestScore = score; best = room.id; }
+    });
+    return bestScore >= 5000 ? null : best;
+  }
+
+  function recordLate(h, personKey, roomMembers) {
+    roomMembers.forEach(function (m) {
+      var k = pairKey(personKey, m);
+      h.pairs[k] = (h.pairs[k] || 0) + 1;
+    });
+    if (roomMembers.length + 1 >= 3) {
+      h.trios[personKey] = (h.trios[personKey] || 0) + 1;
+      if (roomMembers.length === 2) roomMembers.forEach(function (m) { h.trios[m] = (h.trios[m] || 0) + 1; });
+    }
+  }
+
+  return { newHistory: newHistory, planRound: planRound, commit: commit, placeLate: placeLate, recordLate: recordLate, countRepeats: countRepeats, met: met };
+})();
+
+
+
+// ---- zoom-adapter.js ----
+/* Two adapters with the same shape:
+   ZoomAdapter talks to the real Zoom client through the Zoom Apps SDK.
+   DemoAdapter fakes a meeting so the dashboard can be tried in any browser. */
+
+var CAPABILITIES = [
+  'getRunningContext', 'getMeetingContext', 'getUserContext',
+  'getMeetingParticipants', 'onParticipantChange',
+  'createBreakoutRooms', 'configureBreakoutRooms', 'openBreakoutRooms', 'closeBreakoutRooms',
+  'assignParticipantToBreakoutRoom', 'getBreakoutRoomList', 'onBreakoutRoomChange'
+];
+
+function normaliseRooms(res) {
+  res = res || {};
+  return {
+    state: res.state || 'closed',
+    rooms: (res.rooms || []).map(function (r) {
+      return {
+        id: r.breakoutRoomId || r.uuid || r.id,
+        name: r.name,
+        participants: (r.participants || []).map(function (p) {
+          return { uuid: p.participantUUID, name: p.displayName || p.screenName, status: p.participantStatus };
+        })
+      };
+    }),
+    unassigned: (res.unassigned || []).map(function (p) { return { uuid: p.participantUUID, name: p.displayName || p.screenName }; })
+  };
+}
+
+function ZoomAdapter(sdk) {
+  this.sdk = sdk;
+  this.mode = 'zoom';
+}
+ZoomAdapter.prototype.init = async function () {
+  var cfg = await this.sdk.config({ capabilities: CAPABILITIES, version: '0.16' });
+  this.context = cfg.runningContext;
+  if (cfg.runningContext !== 'inMeeting') throw new Error('not-in-meeting');
+  try { this.user = await this.sdk.getUserContext(); } catch (e) { this.user = null; }
+  return cfg;
+};
+ZoomAdapter.prototype.getParticipants = async function () {
+  var res = await this.sdk.getMeetingParticipants();
+  return (res.participants || []).map(function (p) {
+    return { uuid: p.participantUUID, name: p.screenName || p.displayName || 'Unknown', role: p.role || 'attendee' };
+  });
+};
+ZoomAdapter.prototype.onParticipantChange = function (cb) { this.sdk.onParticipantChange(cb); };
+ZoomAdapter.prototype.onRoomsChange = function (cb) {
+  try { this.sdk.onBreakoutRoomChange(cb); } catch (e) { /* older clients */ }
+};
+ZoomAdapter.prototype.getRooms = async function () {
+  return normaliseRooms(await this.sdk.getBreakoutRoomList());
+};
+// Deletes any existing rooms and creates a fresh, named set.
+ZoomAdapter.prototype.createRooms = async function (names) {
+  var res = await this.sdk.createBreakoutRooms({ numberOfRooms: names.length, assign: 'manually', names: names });
+  var rooms = normaliseRooms(res).rooms;
+  if (!rooms.length) rooms = (await this.getRooms()).rooms;
+  return rooms;
+};
+ZoomAdapter.prototype.configure = function (opts) {
+  return this.sdk.configureBreakoutRooms({
+    allowParticipantsChooseRoom: false,
+    allowParticipantsReturnToMainSession: true,
+    automaticallyMoveParticipantsIntoRooms: true,
+    closeAfter: opts.minutes,
+    countDown: opts.countdown
+  });
+};
+ZoomAdapter.prototype.assign = function (roomId, uuid) {
+  return this.sdk.assignParticipantToBreakoutRoom({ uuid: roomId, participantUUID: uuid });
+};
+ZoomAdapter.prototype.open = function () { return this.sdk.openBreakoutRooms(); };
+ZoomAdapter.prototype.close = function () { return this.sdk.closeBreakoutRooms(); };
+
+/* ---------- Demo ---------- */
+
+function DemoAdapter() {
+  this.mode = 'demo';
+  this.speed = 6; // one "minute" lasts 10 seconds in the demo
+  var names = [
+    ['Rob Tyson', 'host'], ['Enol', 'coHost'],
+    ['Andrés ES', 'attendee'], ['Lucía (ES)', 'attendee'], ['Javier', 'attendee'], ['iPhone de Marta', 'attendee'],
+    ['María José', 'attendee'], ['Carmen ES', 'attendee'], ['Pablo 🇪🇸', 'attendee'], ['Raquel Gómez', 'attendee'],
+    ['Daniel', 'attendee'], ['Nuria', 'attendee'], ['Sergio ES', 'attendee'], ['Laura', 'attendee'],
+    ['ES Alberto', 'attendee'], ['Rocío', 'attendee'],
+    ['Sarah EN', 'attendee'], ['Tom (EN)', 'attendee'], ['Kate\'s iPhone', 'attendee'], ['James Wilson', 'attendee'],
+    ['Emily EN', 'attendee'], ['Michael', 'attendee'], ['Chloe', 'attendee'], ['David EN', 'attendee'],
+    ['Hannah Brooks', 'attendee'], ['Sophie 🇬🇧', 'attendee'], ['Gareth', 'attendee'], ['Alex', 'attendee']
+  ];
+  this.people = names.map(function (n, i) { return { uuid: 'demo-' + i, name: n[0], role: n[1] }; });
+  this.late = [{ uuid: 'demo-late-1', name: 'Isabel ES', role: 'attendee' }, { uuid: 'demo-late-2', name: 'Oliver', role: 'attendee' }];
+  this.rooms = [];
+  this.state = 'closed';
+  this.cfg = { minutes: 8, countdown: 30 };
+  this.listeners = { p: [], r: [] };
+}
+DemoAdapter.prototype.init = async function () { return { runningContext: 'demo' }; };
+DemoAdapter.prototype.getParticipants = async function () { return this.people.slice(); };
+DemoAdapter.prototype.onParticipantChange = function (cb) { this.listeners.p.push(cb); };
+DemoAdapter.prototype.onRoomsChange = function (cb) { this.listeners.r.push(cb); };
+DemoAdapter.prototype._emitRooms = function () { this.listeners.r.forEach(function (cb) { cb({}); }); };
+DemoAdapter.prototype.getRooms = async function () {
+  var self = this;
+  var assigned = {};
+  this.rooms.forEach(function (r) { r.participants.forEach(function (p) { assigned[p.uuid] = true; }); });
+  return {
+    state: this.state,
+    rooms: this.rooms.map(function (r) { return { id: r.id, name: r.name, participants: r.participants.slice() }; }),
+    unassigned: this.people.filter(function (p) { return !assigned[p.uuid]; }).map(function (p) { return { uuid: p.uuid, name: p.name }; })
+  };
+};
+DemoAdapter.prototype.createRooms = async function (names) {
+  if (this.state === 'open') throw new Error('Rooms are open');
+  this.rooms = names.map(function (n, i) { return { id: 'room-' + Date.now() + '-' + i, name: n, participants: [] }; });
+  return this.rooms.map(function (r) { return { id: r.id, name: r.name, participants: [] }; });
+};
+DemoAdapter.prototype.configure = async function (opts) { this.cfg = opts; };
+DemoAdapter.prototype.assign = async function (roomId, uuid) {
+  var person = this.people.filter(function (p) { return p.uuid === uuid; })[0];
+  if (!person) throw new Error('No such participant');
+  this.rooms.forEach(function (r) { r.participants = r.participants.filter(function (p) { return p.uuid !== uuid; }); });
+  var room = this.rooms.filter(function (r) { return r.id === roomId; })[0];
+  room.participants.push({ uuid: uuid, name: person.name, status: this.state === 'open' ? 'joined' : 'assigned' });
+  this._emitRooms();
+};
+DemoAdapter.prototype.open = async function () {
+  var self = this;
+  this.state = 'open';
+  this.rooms.forEach(function (r) { r.participants.forEach(function (p) { p.status = 'joined'; }); });
+  var ms = this.cfg.minutes * 60000 / this.speed;
+  clearTimeout(this._t);
+  this._t = setTimeout(function () { self.close(); }, ms);
+  // two people arrive late during the first round
+  if (this.late.length) {
+    var arriving = this.late.splice(0, this.late.length);
+    setTimeout(function () {
+      arriving.forEach(function (p) {
+        self.people.push(p);
+        self.listeners.p.forEach(function (cb) { cb({ participants: [{ status: 'join', screenName: p.name, participantUUID: p.uuid, role: p.role }] }); });
+      });
+    }, Math.min(4000, ms / 3));
+  }
+  this._emitRooms();
+};
+DemoAdapter.prototype.close = async function () {
+  var self = this;
+  clearTimeout(this._t);
+  if (this.state !== 'open') return;
+  this.state = 'closing';
+  this._emitRooms();
+  setTimeout(function () {
+    self.state = 'closed';
+    self.rooms.forEach(function (r) { r.participants = []; });
+    self._emitRooms();
+  }, Math.max(1000, (this.cfg.countdown || 0) * 1000 / self.speed));
+};
+
+
+
+// ---- app.js ----
+/* Exchange Pairer dashboard */
+(function () {
+  var $ = function (sel) { return document.querySelector(sel); };
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  /* ---------- storage (wrapped: some embedded browsers block it) ---------- */
+  // On profedeenglish.com nothing may be saved in the browser (no cookie banner),
+  // so the site build sets XP_NO_STORAGE and everything lives in memory instead.
+  var NO_STORAGE = !!window.XP_NO_STORAGE;
+  var memory = {};
+  var store = NO_STORAGE ? {
+    get: function (k, d) { return k in memory ? JSON.parse(memory[k]) : d; },
+    set: function (k, v) { memory[k] = JSON.stringify(v); }
+  } : {
+    get: function (k, d) { try { var v = localStorage.getItem('xp.' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem('xp.' + k, JSON.stringify(v)); } catch (e) { } }
+  };
+
+  var SESSION_HOURS = 5;
+  var S = {
+    adapter: null,
+    mode: 'loading',
+    people: {},          // uuid -> { uuid, name, role, key, det }
+    langSet: store.get('lang', {}),   // key -> 'EN' | 'ES'   (your choices, remembered)
+    skipSet: store.get('skip', {}),   // key -> true | false (your choices, remembered)
+    settings: Object.assign({ minutes: 8, countdown: 30, firstLang: 'EN', autoPlace: false }, store.get('settings', {})),
+    history: loadHistory(),
+    plan: null,          // { rooms: [[keys]], waiting: [keys], repeats }
+    live: { state: 'closed', rooms: [], unassigned: [] },
+    openedAt: null,
+    roomLangs: {},       // roomId -> 'EN'|'ES' for the round in progress
+    filter: 'all',
+    busy: false,
+    message: null
+  };
+
+  function loadHistory() {
+    var h = store.get('history', null);
+    if (!h || !h.savedAt || Date.now() - h.savedAt > SESSION_HOURS * 3600000) return Pairing.newHistory();
+    return h.data;
+  }
+  function saveHistory() { store.set('history', { savedAt: Date.now(), data: S.history }); }
+
+  /* ---------- people ---------- */
+  function addPerson(p) {
+    var key = LangDetect.keyFor(p.name);
+    S.people[p.uuid] = { uuid: p.uuid, name: p.name, role: p.role || 'attendee', key: key, det: LangDetect.detect(p.name) };
+  }
+  function langOf(p) { return S.langSet[p.key] || p.det.lang || null; }
+  function sourceOf(p) {
+    if (S.langSet[p.key]) return 'you';
+    return p.det.source; // 'tag' | 'guess' | null
+  }
+  function isHost(p) { return /host/i.test(p.role); }
+  function skipped(p) { return p.key in S.skipSet ? !!S.skipSet[p.key] : isHost(p); }
+  function list() {
+    return Object.keys(S.people).map(function (k) { return S.people[k]; })
+      .sort(function (a, b) { return a.name.localeCompare(b.name, 'es'); });
+  }
+  // People who need attention first: unknown, then guesses, then the rest.
+  function attentionOrder(p) {
+    if (skipped(p)) return 3;
+    if (!langOf(p)) return 0;
+    return sourceOf(p) === 'guess' ? 1 : 2;
+  }
+  function byKey(key) {
+    var all = list();
+    for (var i = 0; i < all.length; i++) if (all[i].key === key) return all[i];
+    return null;
+  }
+
+  /* ---------- round language ---------- */
+  function roundLang(n) { // n is 1-based
+    var first = S.settings.firstLang;
+    return (n % 2 === 1) ? first : (first === 'EN' ? 'ES' : 'EN');
+  }
+  function roomName(i, lang) { return lang === 'EN' ? 'Room ' + i + ' · English' : 'Sala ' + i + ' · Español'; }
+
+  /* ---------- actions ---------- */
+  function planRound() {
+    var en = [], es = [];
+    list().forEach(function (p) {
+      if (skipped(p)) return;
+      var l = langOf(p);
+      if (l === 'EN') en.push(p.key); else if (l === 'ES') es.push(p.key);
+    });
+    S.plan = Pairing.planRound(en, es, S.history);
+    S.message = null;
+    if (!S.plan.rooms.length) {
+      S.message = { kind: 'warn', text: S.plan.reason === 'no-es' ? 'No Spanish speakers to pair yet.' : S.plan.reason === 'no-en' ? 'No English speakers to pair yet.' : 'Nobody to pair yet.' };
+    }
+    render();
+  }
+
+  async function openRound() {
+    if (!S.plan || !S.plan.rooms.length || S.busy) return;
+    S.busy = true; render();
+    var n = S.history.rounds + 1;
+    var lang = roundLang(n);
+    try {
+      var names = S.plan.rooms.map(function (_, i) { return roomName(i + 1, lang); });
+      var rooms = await S.adapter.createRooms(names);
+      await S.adapter.configure({ minutes: S.settings.minutes, countdown: S.settings.countdown });
+      var failed = [];
+      for (var i = 0; i < S.plan.rooms.length; i++) {
+        var room = rooms.filter(function (r) { return r.name === names[i]; })[0] || rooms[i];
+        S.roomLangs[room.id] = lang;
+        for (var j = 0; j < S.plan.rooms[i].length; j++) {
+          var p = byKey(S.plan.rooms[i][j]);
+          if (!p) continue;
+          try { await S.adapter.assign(room.id, p.uuid); } catch (e) { failed.push(p.name); }
+        }
+      }
+      await S.adapter.open();
+      Pairing.commit(S.history, S.plan.rooms, S.plan.waiting);
+      saveHistory();
+      S.openedAt = Date.now();
+      S.plan = null;
+      S.message = failed.length ? { kind: 'warn', text: 'Could not move: ' + failed.join(', ') + '. They may have left or changed name.' } : null;
+    } catch (e) {
+      S.message = { kind: 'error', text: 'Zoom said: ' + (e && e.message ? e.message : e) };
+    }
+    S.busy = false;
+    await refreshRooms(true);
+  }
+
+  async function closeRound() {
+    if (S.busy) return;
+    S.busy = true; render();
+    try { await S.adapter.close(); } catch (e) { S.message = { kind: 'error', text: 'Zoom said: ' + (e.message || e) }; }
+    S.busy = false;
+    await refreshRooms(true);
+  }
+
+  function liveRoomsForPlacement() {
+    return S.live.rooms.map(function (r) {
+      return {
+        id: r.id,
+        members: r.participants.map(function (rp) {
+          var p = S.people[rp.uuid];
+          return p ? { key: p.key, lang: langOf(p) } : { key: rp.uuid, lang: null };
+        })
+      };
+    });
+  }
+
+  async function placeLate(uuid, quiet) {
+    var p = S.people[uuid];
+    if (!p || S.live.state !== 'open') return false;
+    var lang = langOf(p);
+    if (!lang) { if (!quiet) { S.message = { kind: 'warn', text: 'Set ' + p.name + ' to EN or ES first.' }; render(); } return false; }
+    var rooms = liveRoomsForPlacement();
+    var id = Pairing.placeLate({ key: p.key, lang: lang }, rooms, S.history);
+    if (!id) { if (!quiet) { S.message = { kind: 'warn', text: 'No room needs another ' + (lang === 'EN' ? 'English' : 'Spanish') + ' speaker. ' + p.name + ' can wait for the next round.' }; render(); } return false; }
+    var target = rooms.filter(function (r) { return r.id === id; })[0];
+    try {
+      await S.adapter.assign(id, uuid);
+      Pairing.recordLate(S.history, p.key, target.members.map(function (m) { return m.key; }));
+      saveHistory();
+    } catch (e) {
+      S.message = { kind: 'error', text: 'Zoom said: ' + (e.message || e) };
+    }
+    await refreshRooms(true);
+    return true;
+  }
+
+  async function placeAllWaiting() {
+    var ids = waitingNow().map(function (p) { return p.uuid; });
+    var placed = 0;
+    for (var i = 0; i < ids.length; i++) if (await placeLate(ids[i], true)) placed++;
+    if (placed < ids.length) S.message = { kind: 'warn', text: (ids.length - placed) + ' could not be placed (no EN/ES set, or no room needs them). They can wait for the next round.' };
+    render();
+  }
+
+  function waitingNow() {
+    if (S.live.state !== 'open') return [];
+    var inRoom = {};
+    S.live.rooms.forEach(function (r) { r.participants.forEach(function (p) { inRoom[p.uuid] = true; }); });
+    return list().filter(function (p) { return !inRoom[p.uuid] && !skipped(p); });
+  }
+
+  // Returns true if the participant list changed.
+  async function refreshPeople() {
+    var before = Object.keys(S.people).map(function (u) { return u + S.people[u].name + S.people[u].role; }).sort().join('|');
+    try {
+      var ps = await S.adapter.getParticipants();
+      var seen = {};
+      ps.forEach(function (p) { seen[p.uuid] = true; addPerson(p); });
+      Object.keys(S.people).forEach(function (u) { if (!seen[u]) delete S.people[u]; });
+    } catch (e) { /* keep what we have */ }
+    var after = Object.keys(S.people).map(function (u) { return u + S.people[u].name + S.people[u].role; }).sort().join('|');
+    return before !== after;
+  }
+
+  // Only re-draws when something changed, so typing in the settings isn't interrupted.
+  var lastLive = '';
+  async function refreshRooms(force) {
+    try {
+      var prev = S.live.state;
+      S.live = await S.adapter.getRooms();
+      if (S.live.state === 'open' && !S.openedAt) S.openedAt = Date.now();
+      if (S.live.state !== 'open') S.openedAt = null;
+      if (prev === 'open' && S.live.state !== 'open' && S.message && S.message.kind !== 'error') S.message = null;
+    } catch (e) { /* no rooms yet */ }
+    var sig = JSON.stringify([S.live.state, S.live.rooms]);
+    if (force || sig !== lastLive) { lastLive = sig; render(); }
+  }
+
+  var autoPlaceRunning = false;
+  async function maybeAutoPlace() {
+    if (!S.settings.autoPlace || S.live.state !== 'open' || autoPlaceRunning) return;
+    var w = waitingNow().filter(function (p) { return langOf(p); });
+    if (!w.length) return;
+    autoPlaceRunning = true;
+    for (var i = 0; i < w.length; i++) await placeLate(w[i].uuid, true);
+    autoPlaceRunning = false;
+  }
+
+  /* ---------- rendering ---------- */
+  function timeLeft() {
+    if (!S.openedAt) return null;
+    var speed = S.adapter && S.adapter.speed ? S.adapter.speed : 1;
+    var ms = S.settings.minutes * 60000 / speed - (Date.now() - S.openedAt);
+    if (ms < 0) ms = 0;
+    var sec = Math.round(ms * speed / 1000);
+    return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2);
+  }
+
+  function badge(p) {
+    var src = sourceOf(p), l = langOf(p);
+    if (!l) return '<span class="tag tag-q">check</span>';
+    if (src === 'tag') return '<span class="tag tag-ok">name tag</span>';
+    if (src === 'you') return '<span class="tag tag-you">set</span>';
+    return '<span class="tag tag-guess">guess</span>';
+  }
+
+  function personRow(p) {
+    var l = langOf(p), sk = skipped(p);
+    return '<li class="person' + (sk ? ' is-skip' : '') + '">' +
+      '<div class="who"><span class="name">' + esc(p.det.display || p.name) + '</span>' +
+      (isHost(p) ? '<span class="role">' + (/co/i.test(p.role) ? 'co-host' : 'host') + '</span>' : '') +
+      badge(p) + '</div>' +
+      '<div class="ctrl">' +
+      '<div class="seg"><button data-act="lang" data-uuid="' + esc(p.uuid) + '" data-lang="EN" class="' + (l === 'EN' ? 'on en' : '') + '">EN</button>' +
+      '<button data-act="lang" data-uuid="' + esc(p.uuid) + '" data-lang="ES" class="' + (l === 'ES' ? 'on es' : '') + '">ES</button></div>' +
+      '<button class="pairbtn' + (sk ? ' off' : '') + '" data-act="skip" data-uuid="' + esc(p.uuid) + '" title="Include in automatic pairing">' + (sk ? 'Not pairing' : 'Pairing') + '</button>' +
+      '</div></li>';
+  }
+
+  function nameOfKey(k) { var p = byKey(k); return p ? (p.det.display || p.name) : k; }
+  function langOfKey(k) { var p = byKey(k); return p ? langOf(p) : null; }
+
+  function memberChip(name, lang) {
+    return '<span class="chip ' + (lang === 'EN' ? 'c-en' : lang === 'ES' ? 'c-es' : '') + '">' + esc(name) + '</span>';
+  }
+
+  function render() {
+    var all = list();
+    var counts = { EN: 0, ES: 0, check: 0, skip: 0 };
+    all.forEach(function (p) {
+      if (skipped(p)) { counts.skip++; return; }
+      var l = langOf(p);
+      if (l) counts[l]++; else counts.check++;
+    });
+    var guesses = all.filter(function (p) { return sourceOf(p) === 'guess'; }).length;
+    var open = S.live.state === 'open';
+    var closing = S.live.state === 'closing';
+    var nextN = S.history.rounds + 1;
+
+    var html = '';
+    html += '<header><div><h1>Exchange pairing</h1><p class="sub">' +
+      (S.mode === 'demo' ? '<b>Demo mode</b> · not connected to Zoom' : S.mode === 'zoom' ? 'Connected to your meeting' : esc(S.mode)) +
+      '</p></div><div class="counts"><span class="c-en">' + counts.EN + ' EN</span><span class="c-es">' + counts.ES + ' ES</span></div></header>';
+
+    if (S.message) html += '<div class="msg ' + S.message.kind + '">' + esc(S.message.text) + '</div>';
+
+    // Round panel
+    html += '<section class="card round">';
+    if (open || closing) {
+      var t = timeLeft();
+      html += '<div class="roundhead"><h2>Round ' + S.history.rounds + ' in progress</h2>' +
+        '<span class="timer">' + (closing ? 'closing…' : (t ? t + ' left' : '')) + '</span></div>' +
+        '<p class="hint">Zoom closes the rooms after ' + S.settings.minutes + ' min and then gives everyone a ' + S.settings.countdown + '-second warning.</p>' +
+        '<div class="btns"><button class="btn ghost" data-act="close"' + (S.busy || closing ? ' disabled' : '') + '>Close rooms now</button></div>';
+      html += liveRoomsHtml();
+      var w = waitingNow();
+      html += '<div class="waiting"><div class="row"><h3>In the main room (' + w.length + ')</h3>' +
+        (w.length ? '<button class="btn small" data-act="placeall">Place everyone</button>' : '') + '</div>';
+      if (w.length) {
+        html += '<ul class="wlist">' + w.map(function (p) {
+          return '<li>' + memberChip(p.det.display || p.name, langOf(p)) + (langOf(p) ? '' : ' <span class="tag tag-q">set EN/ES below</span>') +
+            '<button class="btn small ghost" data-act="place" data-uuid="' + esc(p.uuid) + '">Place</button></li>';
+        }).join('') + '</ul>';
+      } else html += '<p class="hint">Late joiners will show up here.</p>';
+      html += '<label class="check"><input type="checkbox" data-act="autoplace"' + (S.settings.autoPlace ? ' checked' : '') + '> Place late joiners automatically</label></div>';
+    } else {
+      html += '<div class="roundhead"><h2>Round ' + nextN + ' · ' + (roundLang(nextN) === 'EN' ? 'English' : 'Español') + '</h2>' +
+        (S.history.rounds ? '<span class="muted">' + S.history.rounds + ' done</span>' : '') + '</div>';
+      html += '<div class="settings">' +
+        '<label>Minutes <input type="number" min="1" max="60" value="' + S.settings.minutes + '" data-act="minutes"></label>' +
+        '<label>Warning <select data-act="countdown">' + [0, 10, 15, 30, 60, 120].map(function (v) {
+          return '<option value="' + v + '"' + (v === S.settings.countdown ? ' selected' : '') + '>' + (v ? v + ' sec' : 'none') + '</option>';
+        }).join('') + '</select></label>' +
+        (S.history.rounds === 0 ? '<label>Start in <select data-act="firstLang"><option value="EN"' + (S.settings.firstLang === 'EN' ? ' selected' : '') + '>English</option><option value="ES"' + (S.settings.firstLang === 'ES' ? ' selected' : '') + '>Español</option></select></label>' : '') +
+        '</div>';
+      if (counts.check) html += '<p class="warnline">' + counts.check + ' ' + (counts.check === 1 ? 'person needs' : 'people need') + ' EN or ES before they can be paired.</p>';
+      if (S.plan && S.plan.rooms.length) {
+        html += planHtml();
+        html += '<div class="btns"><button class="btn" data-act="open"' + (S.busy ? ' disabled' : '') + '>' + (S.busy ? 'Opening…' : 'Open ' + S.plan.rooms.length + ' rooms') + '</button>' +
+          '<button class="btn ghost" data-act="plan">Reshuffle</button></div>';
+      } else {
+        html += '<div class="btns"><button class="btn" data-act="plan">Plan round ' + nextN + '</button></div>';
+      }
+    }
+    html += '</section>';
+
+    // People panel
+    var shown = all.filter(function (p) {
+      if (S.filter === 'check') return !langOf(p) && !skipped(p);
+      if (S.filter === 'guess') return sourceOf(p) === 'guess';
+      return true;
+    }).sort(function (a, b) { return attentionOrder(a) - attentionOrder(b); });
+    html += '<section class="card people"><div class="row"><h2>Participants (' + all.length + ')</h2>' +
+      (guesses ? '<button class="btn small ghost" data-act="acceptall">Confirm ' + guesses + ' guess' + (guesses === 1 ? '' : 'es') + '</button>' : '') + '</div>' +
+      '<div class="filters">' +
+      ['all', 'check', 'guess'].map(function (f) {
+        var label = f === 'all' ? 'All' : f === 'check' ? 'Needs checking (' + counts.check + ')' : 'Guesses (' + guesses + ')';
+        return '<button data-act="filter" data-f="' + f + '" class="' + (S.filter === f ? 'on' : '') + '">' + label + '</button>';
+      }).join('') + '</div>' +
+      '<ul class="plist">' + (shown.length ? shown.map(personRow).join('') : '<li class="empty">Nobody here.</li>') + '</ul>' +
+      '<p class="hint">Tap EN or ES to correct anyone. ' + (NO_STORAGE ? 'Your choices last while this panel stays open, so keep it open for the whole exchange.' : 'Your choices are remembered next time that name joins.') + ' "Not pairing" keeps someone in the main room, which is the default for hosts and co-hosts.</p></section>';
+
+    html += '<footer><button class="link" data-act="reset">Reset this session’s history</button>' +
+      '<span class="muted">' + (S.history.rounds ? 'Remembering ' + S.history.rounds + ' round' + (S.history.rounds === 1 ? '' : 's') + ' to avoid repeats' : '') + '</span></footer>';
+
+    $('#app').innerHTML = html;
+  }
+
+  function planHtml() {
+    var p = S.plan, lang = roundLang(S.history.rounds + 1);
+    var trios = p.rooms.filter(function (r) { return r.length > 2; }).length;
+    var h = '<div class="planinfo">' + p.rooms.length + ' rooms' + (trios ? ', ' + trios + ' of 3' : '') +
+      (p.repeats ? ' · <span class="warn">' + p.repeats + ' repeat' + (p.repeats === 1 ? '' : 's') + ' (unavoidable)</span>' : ' · no repeats') + '</div>';
+    h += '<ol class="rooms">' + p.rooms.map(function (room, i) {
+      return '<li><span class="rn">' + esc(roomName(i + 1, lang)) + '</span>' + room.map(function (k) {
+        return memberChip(nameOfKey(k), langOfKey(k));
+      }).join('') + '</li>';
+    }).join('') + '</ol>';
+    if (p.waiting.length) {
+      h += '<p class="warnline">Too many on one side, so these wait in the main room this round (they get priority next time): ' +
+        p.waiting.map(function (k) { return esc(nameOfKey(k)); }).join(', ') + '</p>';
+    }
+    return h;
+  }
+
+  function liveRoomsHtml() {
+    if (!S.live.rooms.length) return '';
+    return '<ol class="rooms">' + S.live.rooms.map(function (r) {
+      return '<li><span class="rn">' + esc(r.name) + '</span>' + (r.participants.length ? r.participants.map(function (rp) {
+        var p = S.people[rp.uuid];
+        return memberChip(p ? (p.det.display || p.name) : rp.name, p ? langOf(p) : null) + (rp.status === 'assigned' ? '<span class="pending" title="Invited, not in yet">…</span>' : '');
+      }).join('') : '<span class="muted">empty</span>') + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-act]');
+    if (!b || b.tagName === 'INPUT' || b.tagName === 'SELECT') return;
+    var act = b.getAttribute('data-act'), uuid = b.getAttribute('data-uuid'), p = uuid && S.people[uuid];
+    if (act === 'lang' && p) {
+      S.langSet[p.key] = b.getAttribute('data-lang'); store.set('lang', S.langSet);
+      if (S.plan) S.plan = null;
+      render(); maybeAutoPlace();
+    } else if (act === 'skip' && p) {
+      S.skipSet[p.key] = !skipped(p); store.set('skip', S.skipSet);
+      if (S.plan) S.plan = null;
+      render();
+    } else if (act === 'acceptall') {
+      list().forEach(function (q) { if (sourceOf(q) === 'guess') S.langSet[q.key] = q.det.lang; });
+      store.set('lang', S.langSet); render();
+    } else if (act === 'filter') { S.filter = b.getAttribute('data-f'); render(); }
+    else if (act === 'plan') planRound();
+    else if (act === 'open') openRound();
+    else if (act === 'close') closeRound();
+    else if (act === 'place') placeLate(uuid);
+    else if (act === 'placeall') placeAllWaiting();
+    else if (act === 'reset') {
+      if (S.resetArmed) { S.history = Pairing.newHistory(); saveHistory(); S.plan = null; S.resetArmed = false; S.message = { kind: 'ok', text: 'History cleared. The next round is round 1.' }; render(); }
+      else { S.resetArmed = true; S.message = { kind: 'warn', text: 'Tap reset again to forget who has met whom this session.' }; render(); setTimeout(function () { S.resetArmed = false; }, 5000); }
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var el = e.target, act = el.getAttribute('data-act');
+    if (act === 'minutes') S.settings.minutes = Math.max(1, Math.min(60, parseInt(el.value, 10) || 8));
+    else if (act === 'countdown') S.settings.countdown = parseInt(el.value, 10);
+    else if (act === 'firstLang') S.settings.firstLang = el.value;
+    else if (act === 'autoplace') { S.settings.autoPlace = el.checked; maybeAutoPlace(); }
+    else return;
+    store.set('settings', S.settings);
+    render();
+  });
+
+  /* ---------- start ---------- */
+  async function start() {
+    var adapter = null;
+    var inZoomClient = /zoom/i.test(navigator.userAgent) || /[?&]zoom=1/.test(location.search);
+    if (window.zoomSdk && inZoomClient) {
+      try {
+        adapter = new ZoomAdapter(window.zoomSdk);
+        await Promise.race([adapter.init(), new Promise(function (_, rej) { setTimeout(function () { rej(new Error('Zoom did not answer')); }, 8000); })]);
+        S.mode = 'zoom';
+      } catch (e) {
+        S.mode = e && e.message === 'not-in-meeting' ? 'Open this during a meeting to pair people.' : 'Could not connect to Zoom: ' + (e.message || e);
+        adapter = null;
+      }
+    }
+    if (!adapter) {
+      if (S.mode === 'loading') S.mode = 'demo';
+      adapter = new DemoAdapter();
+      if (S.mode === 'demo') S.history = Pairing.newHistory(); // demo never touches real history
+      else { render(); return; }
+    }
+    S.adapter = adapter;
+    if (S.mode === 'demo') { saveHistory = function () { }; store.set = function () { }; }
+
+    await refreshPeople();
+    await refreshRooms(true);
+    adapter.onParticipantChange(async function () { await refreshPeople(); render(); maybeAutoPlace(); });
+    adapter.onRoomsChange(function () { refreshRooms(); });
+    setInterval(async function () { await refreshRooms(); maybeAutoPlace(); }, S.mode === 'demo' ? 1000 : 3000);
+    setInterval(function () { if (S.live.state === 'open') { var el = document.querySelector('.timer'); if (el) el.textContent = timeLeft() + ' left'; } }, 1000);
+    setInterval(async function () { if (await refreshPeople()) render(); }, 15000);
+  }
+
+  start();
+})();
+
+</script>
+</body>
+</html>
