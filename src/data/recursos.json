@@ -86,6 +86,19 @@
     "sizeKb": 86
   },
   {
+    "slug": "ejercicios-preposiciones-ingles",
+    "file": "/descargas/ejercicios-preposiciones-ingles.pdf",
+    "title": "Ejercicios de preposiciones: from, for, with, to, about, by",
+    "description": "Guía rápida de las preposiciones que más cuestan a los hispanohablantes, con sus usos, las palabras que las acompañan y los errores típicos, más nueve ejercicios por niveles con soluciones.",
+    "category": "gramatica",
+    "level": "A2 a C1",
+    "lang": "en",
+    "order": 6,
+    "pages": 9,
+    "sizeKb": 1194,
+    "prebuilt": true
+  },
+  {
     "slug": "preposiciones-to-for-by",
     "file": "/descargas/preposiciones-to-for-by.pdf",
     "title": "To, for, by",
