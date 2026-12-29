@@ -3,6 +3,7 @@ title: "Entiendo inglés pero no lo hablo: por qué te pasa y qué hacer"
 description: "Si entiendes inglés pero no lo hablas, no te falta nivel. Te cuento por qué pasa, lo que veo en mis alumnos tras casi 10 años y cómo empezar a hablar."
 shortAnswer: "Entiendes más de lo que hablas porque recibes mucho más inglés del que produces: escuchas y lees a diario, pero hablas y escribes muy poco. Es como conocer la teoría de conducir sin haberte puesto nunca al volante, y se arregla hablando de verdad unas horas a la semana, en situaciones que no controlas y aceptando que no vas a hablar perfecto."
 published: 2026-11-11
+updated: 2026-12-29
 cover: /articulos/portadas/entiendo-ingles-pero-no-lo-hablo.png
 coverAlt: "Ilustración: un bocadillo lleno de texto junto a otro que solo tiene puntos suspensivos"
 category: bloqueo
@@ -105,6 +106,6 @@ Una manera sencilla de hacerlo es grabarte hoy hablando unos minutos, guardar el
 
 Ha llegado el momento de dejar de ser pasivo con el inglés, que es lo que haces cuando solo lo recibes, y de empezar a producirlo en todas las situaciones que puedas. Hoy hay muchísimas formas de practicar, y una de ellas es mi comunidad, Real English With Rob, que está pensada justo para esto: para que dejes de bloquearte en 90 días hablando con gente, y para que la confianza llegue sola.
 
-El recorrido de esos 90 días se apoya justo en lo de medir: el día 1 guardamos tu antes, tu punto de partida, y lo volvemos a medir cada 30 días para que veas el cambio que desde dentro no notas. Con ese recorrido, el día 30 entiendes a la primera, el día 60 te sueltas a hablar y el día 90 hablas sin pensarlo. Por el camino tienes una clase en directo conmigo cada semana, intercambios con hablantes nativos para practicar con personas de verdad, un test de nivel para saber en qué punto estás, más de 100 horas de material y respuestas en el foro en menos de 24 horas.
+El recorrido de esos 90 días se apoya justo en lo de medir: el día 1 guardamos tu antes, tu punto de partida, y lo volvemos a medir cada 30 días para que veas el cambio que desde dentro no notas. Con ese recorrido, el día 30 entiendes a la primera, el día 60 te sueltas a hablar y el día 90 hablas sin pensarlo. Por el camino tienes cinco clases en directo conmigo a la semana, intercambios con hablantes nativos para practicar con personas de verdad, un test de nivel para saber en qué punto estás, más de 100 horas de material y respuestas en el foro en menos de 24 horas.
 
 Si prefieres que lo trabajemos tú y yo, existe también un plan Premium con coaching 1 a 1 conmigo y un plan hecho solo para ti, empieces donde empieces y sea cual sea tu meta, ya sea el trabajo, una entrevista, un viaje o un examen. Las plazas son limitadas y se hablan por WhatsApp.

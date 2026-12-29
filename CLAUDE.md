@@ -35,7 +35,7 @@ The site must not set cookies or use browser storage (localStorage, sessionStora
 
 ## Other standing rules
 
-- Never mention or imply that Rob is a Cambridge examiner.
+- Never mention or imply that Rob is a Cambridge examiner. One exception, decided by Rob on 29 Dec 2026: the disclosure in `que-examen-de-ingles-hacer.md` ("soy examinador oral de Cambridge") stays, because that article compares Cambridge with other exams and readers should know he may be biased. Don't remove it, and don't repeat it anywhere else.
 - Don't set `launched: true` in `src/config.ts` unless Rob says so.
 - Rob's home address is in `/aviso-legal` only (required by LSSI art. 10, confirmed with his gestor, 9 Nov 2026). That page must stay `noindex` (prop on `<Legal>` plus `public/_headers`) and out of the sitemap, and must stay linked in the footer. Never put the address on any other page, never hide it visually (same-colour text etc.), and never block `/aviso-legal` in robots.txt, because Google then can't see the noindex.
 - Spanish copy: tú, neutral Spanish, no em or en dashes, no choppy sentence strings, no motivational sign-offs.
