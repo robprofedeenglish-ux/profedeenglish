@@ -6,6 +6,8 @@
 //
 // Each month, only edit src/data/raffle.json:
 //   1. Set the title, drawDate and prizes (drawn in the order listed, biggest first).
+//      "count" is the number of winners for a prize (default 1). Set "showTime": false
+//      if the time isn't confirmed: the page then shows only the date and no countdown.
 //   2. On draw day, add entries [{ "name": "Lucía M.", "points": 42 }] and set "revealed": true.
 //      While "revealed" is false, the names are not even included in the page.
 //   3. After the live draw, add winners [{ "prize": "...", "name": "..." }].
@@ -109,6 +111,8 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
       let isHost = false;
       let pool = [], drawIndex = 0, rotation = 0, spinning = false;
       const sessionWinners = [];
+      // One entry per spin: a prize with count 2 is drawn twice in a row.
+      const draws = cfg.prizes.flatMap((p) => Array.from({ length: p.count || 1 }, () => p));
 
       async function checkHost() {
         const key = new URLSearchParams(location.search).get('host');
@@ -136,7 +140,7 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
         const d = new Date(cfg.drawDate);
         const dateStr = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Madrid' });
         const timeStr = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Madrid' });
-        $('intro').textContent = 'Every point you earn in the community this month gets you a bigger slice of the wheel. It spins live on ' + dateStr + ' at ' + timeStr + ' (Spain time).';
+        $('intro').textContent = 'Every point you earn in the community this month gets you a bigger slice of the wheel. ' + (cfg.showTime === false ? 'The draw is on ' + dateStr + '.' : 'It spins live on ' + dateStr + ' at ' + timeStr + ' (Spain time).');
 
         const tiers = cfg.ticketTiers || [];
         const rule = cfg.showTierRule && tiers.length > 1
@@ -176,8 +180,8 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
           if (isHost && !winners.length) { $('hostControls').classList.remove('hidden'); updateNext(); }
         } else {
           $('lockText').textContent = 'The names go on the wheel on ' + dateStr + ', once this month’s points are final.';
-          tick();
-          setInterval(tick, 1000);
+          if (cfg.showTime === false) $('countdown').classList.add('hidden');
+          else { tick(); setInterval(tick, 1000); }
         }
       }
 
@@ -191,8 +195,9 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
           el.querySelector('.num').textContent = i + 1;
           el.querySelector('h3').textContent = p.name;
           el.querySelector('p').textContent = p.description || '';
-          const w = winners.find((w) => w.prize === p.name);
-          if (w) { const s = document.createElement('div'); s.className = 'won'; s.textContent = 'Won by ' + w.name; el.lastChild.appendChild(s); }
+          if ((p.count || 1) > 1) { const c = document.createElement('div'); c.className = 'count'; c.textContent = p.count + ' winners'; el.lastChild.appendChild(c); }
+          const won = winners.filter((w) => w.prize === p.name).map((w) => w.name);
+          if (won.length) { const s = document.createElement('div'); s.className = 'won'; s.textContent = 'Won by ' + won.join(' and '); el.lastChild.appendChild(s); }
           $('prizes').appendChild(el);
         });
       }
@@ -244,13 +249,13 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
       }
 
       function updateNext() {
-        if (drawIndex >= cfg.prizes.length || !pool.length) {
-          $('nextText').textContent = drawIndex >= cfg.prizes.length ? 'All prizes drawn. Send Claude the winners so they show on the page.' : 'No names left on the wheel.';
+        if (drawIndex >= draws.length || !pool.length) {
+          $('nextText').textContent = drawIndex >= draws.length ? 'All prizes drawn. Send Claude the winners so they show on the page.' : 'No names left on the wheel.';
           $('spinBtn').disabled = true;
           return;
         }
-        $('nextText').textContent = 'Draw ' + (drawIndex + 1) + ' of ' + cfg.prizes.length + ': ';
-        const b = document.createElement('b'); b.textContent = cfg.prizes[drawIndex].name; $('nextText').appendChild(b);
+        $('nextText').textContent = 'Draw ' + (drawIndex + 1) + ' of ' + draws.length + ': ';
+        const b = document.createElement('b'); b.textContent = draws[drawIndex].name; $('nextText').appendChild(b);
         $('spinBtn').disabled = false;
       }
 
@@ -281,10 +286,10 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
       }
 
       function finish(idx) {
-        const winner = pool[idx], prize = cfg.prizes[drawIndex];
+        const winner = pool[idx], prize = draws[drawIndex];
         sessionWinners.push({ prize: prize.name, name: winner.name });
         $('winWho').textContent = winner.name;
-        $('winWhat').textContent = 'wins the ' + prize.name.toLowerCase();
+        $('winWhat').textContent = 'wins the ' + prize.name.charAt(0).toLowerCase() + prize.name.slice(1);
         $('overlay').classList.add('show');
         confetti();
         renderPrizes();
@@ -351,6 +356,7 @@ const data = { ...raffle, entries: raffle.revealed ? raffle.entries : [] };
       .prize.top .num { background: var(--coral); }
       .prize h3 { margin: 0; font-size: 16px; }
       .prize p { margin: 2px 0 0; font-size: 14px; color: #4d5560; }
+      .prize .count { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--sea); }
       .prize .won { margin-top: 6px; font-size: 14px; font-weight: 700; }
       .how { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
       .how ul { margin: 0; padding-left: 18px; }
