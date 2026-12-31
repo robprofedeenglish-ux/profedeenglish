@@ -2,7 +2,7 @@
   "title": "December Raffle",
   "drawDate": "2026-12-31T21:00:00+01:00",
   "showTime": false,
-  "revealed": false,
+  "revealed": true,
   "ticketTiers": [
     {
       "upTo": 30,
@@ -36,6 +36,63 @@
       "count": 2
     }
   ],
-  "entries": [],
+  "entries": [
+    {
+      "name": "Sandra S.",
+      "points": 73
+    },
+    {
+      "name": "Carmen S.",
+      "points": 62
+    },
+    {
+      "name": "Alberto R.",
+      "points": 59
+    },
+    {
+      "name": "Marge L.",
+      "points": 48
+    },
+    {
+      "name": "Cecilia R.",
+      "points": 40
+    },
+    {
+      "name": "Vanesa C.",
+      "points": 40
+    },
+    {
+      "name": "Kary D.",
+      "points": 36
+    },
+    {
+      "name": "Alberto J.",
+      "points": 29
+    },
+    {
+      "name": "Noelia S.",
+      "points": 15
+    },
+    {
+      "name": "Dennis T.",
+      "points": 13
+    },
+    {
+      "name": "Lidia M.",
+      "points": 3
+    },
+    {
+      "name": "Ángeles B.",
+      "points": 1
+    },
+    {
+      "name": "Paula T.",
+      "points": 1
+    },
+    {
+      "name": "Angely L.",
+      "points": 1
+    }
+  ],
   "winners": []
 }
