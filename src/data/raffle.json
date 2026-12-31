@@ -114,5 +114,30 @@
       "points": 1
     }
   ],
-  "winners": []
+  "winners": [
+    {
+      "prize": "30-minute private class",
+      "name": "Carmen S."
+    },
+    {
+      "prize": "30-minute private class",
+      "name": "Kary D."
+    },
+    {
+      "prize": "Personalised listening pack",
+      "name": "Cecilia R."
+    },
+    {
+      "prize": "Personalised listening pack",
+      "name": "Alberto R."
+    },
+    {
+      "prize": "Personalised AI speaking pack",
+      "name": "Sandra S."
+    },
+    {
+      "prize": "Personalised AI speaking pack",
+      "name": "Marge L."
+    }
+  ]
 }
